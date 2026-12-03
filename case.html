@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case study · Sarah A. AlQahtani</title>
+  <meta name="description" content="Architecture case study by Sarah A. AlQahtani: business context, design decisions, data quality, CI/CD, results and limitations.">
+  <meta name="author" content="Sarah A. AlQahtani">
+  <meta name="theme-color" content="#FAF8F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1C1719" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Sarah A. AlQahtani">
+  <meta property="og:title" content="Case study · Sarah A. AlQahtani">
+  <meta property="og:description" content="Architecture, decisions, data quality and measured outcomes, with the repository and an implementation guide.">
+  <meta property="og:image" content="https://alqahysa.github.io/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="diagram.css">
+  <link rel="stylesheet" href="case.css">
+  <script>
+    (function () {
+      var d = document.documentElement, theme = null, lang = null;
+      try { theme = localStorage.getItem('theme'); lang = localStorage.getItem('lang'); } catch (e) {}
+      var qs = new URLSearchParams(location.search).get('lang');
+      if (qs === 'ar' || qs === 'en') lang = qs;
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      d.setAttribute('data-theme', theme);
+      if (lang === 'ar') { d.lang = 'ar'; d.dir = 'rtl'; }
+    })();
+  </script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <mask id="owl-mark-eyes" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+        <rect width="64" height="64" fill="#fff"/>
+        <circle cx="23.5" cy="25" r="6.2" fill="#000"/><circle cx="40.5" cy="25" r="6.2" fill="#000"/>
+      </mask>
+    </defs>
+    <symbol id="owl-mark" viewBox="0 0 64 64">
+      <polygon points="9,6 21,15 32,13 43,15 55,6 56,32 32,44 8,32" style="fill:var(--owl-head)" mask="url(#owl-mark-eyes)"/>
+      <circle cx="23.5" cy="25" r="2.8" style="fill:var(--owl-c)"/><circle cx="40.5" cy="25" r="2.8" style="fill:var(--owl-c)"/>
+      <polygon points="8,36 32,48 56,36 55,45 32,57 9,45" style="fill:var(--owl-a)"/>
+      <polygon points="16,51 32,59 48,51 40,58 32,63 24,58" style="fill:var(--owl-c)"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Sarah A. AlQahtani, home">
+        <svg class="brand-owl" aria-hidden="true"><use href="#owl-mark"/></svg>
+        <span class="brand-name" data-i18n="name">Sarah A. AlQahtani</span>
+      </a>
+      <nav class="site-nav" aria-label="Sections" data-i18n-attr="aria-label:nav.label">
+        <ul class="nav-links">
+          <li><a href="index.html#projects" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="index.html#skills" data-i18n="nav.skills">Skills</a></li>
+          <li><a href="index.html#about" data-i18n="nav.about">About</a></li>
+          <li><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn lang-btn" id="lang-toggle" lang="ar"
+                aria-label="عرض الصفحة بالعربية" data-i18n-attr="aria-label:lang.switchLabel;lang:lang.switchLang">
+          <span data-i18n="lang.switchText">عربي</span>
+        </button>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div id="case-root" aria-live="polite">
+      <div class="container cs-loading"><p data-i18n="cs.loading">Loading the case study…</p></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand"><svg aria-hidden="true"><use href="#owl-mark"/></svg><span>© <span id="year">2026</span> <span data-i18n="name">Sarah A. AlQahtani</span></span></p>
+      <p><a href="index.html#projects" data-i18n="cs.all">All projects</a></p>
+    </div>
+  </footer>
+
+  <script src="diagram.js" defer></script>
+  <script src="case.js" defer></script>
+</body>
+</html>

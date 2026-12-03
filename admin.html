@@ -7,26 +7,27 @@
   <meta name="referrer" content="no-referrer">
   <title>Projects admin · alqahysa.github.io</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="tokens.css">
   <style>
     :root {
-      --bg: #f6f5fb; --surface: #fff; --text: #14181f; --muted: #4a5563; --border: #d6dde4;
-      --accent: #5a3dd0; --accent-contrast: #fff; --danger: #b42318; --danger-soft: #fdecea;
-      --warn-bg: #fff6e0; --warn-text: #5c4200; --ok-bg: #e3f4ea; --ok-text: #0f5132; --focus: #1d5fd1;
+      --bg: #FAF8F5; --surface: #fff; --text: #252328; --muted: #706B68; --border: #E4DCD3;
+      --accent: #482330; --accent-contrast: #FAF8F5; --danger: #9B2C3C; --danger-soft: #F6E6E9;
+      --warn-bg: #F5ECE2; --warn-text: #6B4423; --ok-bg: #EEF0E8; --ok-text: #3E4A2B; --focus: #A65D6A;
       color-scheme: light;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans Arabic", Tahoma, sans-serif;
+      font-family: var(--font-sans);
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0f0d17; --surface: #19161f; --text: #e6edf3; --muted: #a2afbc; --border: #2f3944;
-        --accent: #b5a4ff; --accent-contrast: #170f33; --danger: #ff8a80; --danger-soft: #3b1714;
-        --warn-bg: #3a2e0c; --warn-text: #f6dc93; --ok-bg: #0f3324; --ok-text: #a6f0c9; --focus: #79a8ff;
+        --bg: #1C1719; --surface: #241E21; --text: #F1EBE6; --muted: #B2A9A4; --border: #3A3135;
+        --accent: #D293A0; --accent-contrast: #1C1719; --danger: #F0A3AE; --danger-soft: #3A2228;
+        --warn-bg: #3A2E22; --warn-text: #EBCB9F; --ok-bg: #26302A; --ok-text: #C9DDB8; --focus: #D293A0;
         color-scheme: dark;
       }
     }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
     main { max-width: 64rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
-    h1 { font-size: 1.6rem; margin: 0 0 .25rem; display: flex; align-items: center; gap: .6rem; }
+    h1 { font-family: var(--font-serif); font-size: 1.6rem; margin: 0 0 .25rem; display: flex; align-items: center; gap: .6rem; }
     .owl { width: 2.6rem; height: 2.6rem; flex: none; }
     h2 { font-size: 1.15rem; margin: 0 0 .75rem; }
     a { color: var(--accent); }
@@ -41,7 +42,7 @@
     .full { grid-column: 1 / -1; }
     label { display: block; font-weight: 600; font-size: .92rem; margin-bottom: .25rem; }
     .hint { font-weight: 400; color: var(--muted); font-size: .82rem; }
-    input[type=text], input[type=url], input[type=number], input[type=password], textarea {
+    input[type=text], input[type=url], input[type=number], input[type=password], textarea, #f-type {
       width: 100%; padding: .55rem .65rem; border: 1px solid var(--border); border-radius: 8px;
       background: var(--bg); color: var(--text); font: inherit;
     }
@@ -76,6 +77,9 @@
     .empty { text-align: center; color: var(--muted); padding: 1.5rem; }
     .guide-box { margin: 1.2rem 0 0; padding: 1rem 1.1rem 1.1rem; border: 2px dashed var(--accent); border-radius: 12px; }
     .guide-box legend { font-weight: 800; padding: 0 .4rem; }
+    .evidence-box { padding: .9rem 1rem 1rem; border: 1px solid var(--border); border-radius: 10px; }
+    .evidence-box legend { font-weight: 700; padding: 0 .3rem; }
+    .check + .check { margin-top: .4rem; }
     .g-steps-table input, .g-steps-table select { width: 100%; min-width: 7rem; padding: .35rem .45rem; font: inherit; font-size: .88rem;
       border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); }
     .g-steps-table td { vertical-align: top; }
@@ -85,7 +89,7 @@
 </head>
 <body>
 <main>
-  <h1><svg class="owl" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 18 10 4l12 9z M50 18l4-14-12 9z" fill="#17141f"/><ellipse cx="32" cy="42" rx="19" ry="19" fill="#17141f"/><circle cx="32" cy="27" r="19" fill="#17141f"/><ellipse cx="32" cy="46" rx="11" ry="12" fill="#2b2636"/><circle cx="24" cy="26" r="6.5" fill="#f5b83d"/><circle cx="40" cy="26" r="6.5" fill="#f5b83d"/><circle cx="24.6" cy="26.4" r="3.3" fill="#0d0b12"/><circle cx="40.6" cy="26.4" r="3.3" fill="#0d0b12"/><path d="M32 31l-3 3.2 3 3.2 3-3.2z" fill="#f08a3c"/></svg>Projects admin</h1>
+  <h1><svg class="owl" viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="am" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><circle cx="23.5" cy="25" r="6.2" fill="#000"/><circle cx="40.5" cy="25" r="6.2" fill="#000"/></mask></defs><polygon points="9,6 21,15 32,13 43,15 55,6 56,32 32,44 8,32" style="fill:var(--owl-head)" mask="url(#am)"/><circle cx="23.5" cy="25" r="2.8" style="fill:var(--owl-c)"/><circle cx="40.5" cy="25" r="2.8" style="fill:var(--owl-c)"/><polygon points="8,36 32,48 56,36 55,45 32,57 9,45" style="fill:var(--owl-a)"/><polygon points="16,51 32,59 48,51 40,58 32,63 24,58" style="fill:var(--owl-c)"/></svg>Projects admin</h1>
   <p class="muted">Edit <code>projects.json</code> for <a href="./">your portfolio</a>. Changes stay in this page until you save them to GitHub or download the file.</p>
 
   <div class="warning" role="note">
@@ -142,17 +146,35 @@
         <div><label for="f-category">Category <span class="hint">(drives the filter buttons)</span></label><input id="f-category" type="text" list="category-list" placeholder="Data Engineering">
           <datalist id="category-list"><option value="Data Engineering"><option value="AI / Machine Learning"><option value="Analytics &amp; BI"><option value="Data Governance"></datalist></div>
         <div><label for="f-order">Order <span class="hint">(lower shows first)</span></label><input id="f-order" type="number" step="1"></div>
-        <div style="align-self:end"><label class="check"><input id="f-featured" type="checkbox"> Featured</label></div>
+        <div style="align-self:end"><label class="check"><input id="f-featured" type="checkbox"> Featured</label>
+          <label class="check"><input id="f-fictional" type="checkbox"> Fictional client / sample data <span class="hint">(shows a badge)</span></label></div>
         <div class="full"><label for="f-title">Title</label><input id="f-title" type="text" required></div>
-        <div class="full"><label for="f-cover">Card header: approach strip <span class="hint">(2–4 lines, one stop per line: <code>icon | English label | Arabic label</code>. Icons: files, clean, merge, star, benchmark, chart, stream, mask, flag, ai, shield, calendar, alert, database, model, rocket)</span></label><textarea id="f-cover" class="code" rows="4" spellcheck="false" dir="ltr" placeholder="files | Monthly files | ملفات شهرية&#10;clean | Clean &amp; reconcile | تنظيف ومطابقة&#10;star | Star schema | نموذج نجمي&#10;benchmark | Report vs market | تقرير مقارن بالسوق"></textarea></div>
+        <div><label for="f-type">Type <span class="hint">(shown as a badge)</span></label><select id="f-type"><option value="portfolio">Portfolio project</option><option value="professional">Professional work</option></select></div>
+        <div><label for="f-case">Case study link <span class="hint">(optional; default case.html?p=&lt;id&gt;)</span></label><input id="f-case" type="text" spellcheck="false" placeholder="case.html?p=my-project"></div>
+        <div class="full"><label for="f-objective">Objective <span class="hint">(one sentence: what the project sets out to do; shown under the title)</span></label><input id="f-objective" type="text"></div>
+        <div class="full"><label for="f-challenges">Key engineering challenges <span class="hint">(one per line; up to 3 are shown)</span></label><textarea id="f-challenges" rows="3"></textarea></div>
+        <div class="full"><label for="f-metrics">Outcome metrics <span class="hint">(up to 4 lines: <code>value | English label | Arabic label</code>. Real numbers only, with their base, e.g. <code>8 / 30 | events re-delinquent within 30 days</code>)</span></label><textarea id="f-metrics" class="code" rows="4" spellcheck="false" dir="ltr"></textarea></div>
+        <div class="full"><label for="f-arch">Architecture stages <span class="hint">(2–6 lines, left to right: <code>Label | small caption | tier or role</code>. Tier: bronze, silver, gold. Role: source, serve)</span></label><textarea id="f-arch" class="code" rows="5" spellcheck="false" dir="ltr" placeholder="Sources | files + API | source&#10;Bronze | raw Delta | bronze&#10;Silver | cleaned | silver&#10;Gold | star schema | gold&#10;Power BI | Direct Lake | serve"></textarea></div>
+        <div class="full"><label for="f-lanes">Architecture lanes <span class="hint">(optional, up to 3: <code>label | from stage | to stage | boundary or control</code>; stages are numbered from 1. A boundary draws a box around those stages; other lanes sit underneath)</span></label><textarea id="f-lanes" class="code" rows="3" spellcheck="false" dir="ltr" placeholder="Unity Catalog · banking | 2 | 4 | boundary&#10;Lakeflow Job · daily | 1 | 5"></textarea></div>
         <div class="full"><label for="f-tagline">Tagline <span class="hint">(one sentence)</span></label><input id="f-tagline" type="text" required></div>
         <div class="full"><label for="f-problem">Problem <span class="hint">(2–3 sentences)</span></label><textarea id="f-problem" required></textarea></div>
-        <div class="full"><label for="f-highlights">Approach <span class="hint">(one per line; up to 4 are shown; describe what you did and why, not which tool)</span></label><textarea id="f-highlights" rows="5" required></textarea></div>
+        <div class="full"><label for="f-highlights">Approach <span class="hint">(one per line, up to 4; listed in the case study when there is no case file)</span></label><textarea id="f-highlights" rows="5" required></textarea></div>
         <div class="full"><label for="f-result">Result <span class="hint">(one sentence with a number: the outcome, not the tooling)</span></label><input id="f-result" type="text" required></div>
         <div class="full"><label for="f-stack">Stack <span class="hint">(comma-separated; shown as logo badges, e.g. Python, PySpark, Power BI)</span></label><input id="f-stack" type="text" placeholder="Microsoft Fabric, PySpark, Delta Lake, Power BI"></div>
         <div class="full"><label for="f-repo">Repository URL</label><input id="f-repo" type="url" required placeholder="https://github.com/alqahysa/…"></div>
         <div class="full"><label for="f-guide">Step-by-step guide link <span class="hint">(recommended; for a guide page on this site use guide.html?p=&lt;id&gt; and add guides/&lt;id&gt;.json)</span></label><input id="f-guide" type="text" spellcheck="false" placeholder="guide.html?p=my-project"></div>
-        <div class="full"><label for="f-guide-label">Guide button text <span class="hint">(optional; default “Do it yourself”)</span></label><input id="f-guide-label" type="text"></div>
+        <div class="full"><label for="f-guide-label">Guide link text <span class="hint">(optional; default “Implementation guide”)</span></label><input id="f-guide-label" type="text"></div>
+        <div class="full"><label for="f-result-note">How the result is measured <span class="hint">(optional; shown in small text under the result. State numerators/denominators and any limits.)</span></label><textarea id="f-result-note" rows="3"></textarea></div>
+        <fieldset class="full evidence-box">
+          <legend>Evidence on the card <span class="hint">(one screenshot that proves the result, e.g. a failed reconciliation run or the dashboard KPI)</span></legend>
+          <div class="grid">
+            <div class="full"><label for="f-ev-image">Screenshot path or URL</label><input id="f-ev-image" type="text" spellcheck="false" placeholder="assets/evidence/my-project.jpg"></div>
+            <div class="full row"><input id="f-ev-file" type="file" accept="image/png,image/jpeg,image/webp" aria-label="Choose a screenshot to upload"><button type="button" id="f-ev-upload">Upload screenshot to GitHub</button></div>
+            <div class="full"><label for="f-ev-caption">Caption <span class="hint">(what it proves)</span></label><input id="f-ev-caption" type="text" placeholder="The run stops when bronze and silver row counts don't match"></div>
+            <div class="full"><label for="f-ev-alt">Alt text <span class="hint">(describe the screenshot for screen readers)</span></label><input id="f-ev-alt" type="text"></div>
+          </div>
+          <div id="ev-msg" role="status" aria-live="polite"></div>
+        </fieldset>
         <div class="full"><label for="f-demo">Demo URL <span class="hint">(optional)</span></label><input id="f-demo" type="url"></div>
       </div>
 
@@ -162,17 +184,21 @@
           <div class="full"><label for="f-category-ar">category_ar</label><input id="f-category-ar" type="text" dir="rtl" lang="ar" placeholder="هندسة البيانات"></div>
           <div class="full"><label for="f-guide-label-ar">guide_label_ar</label><input id="f-guide-label-ar" type="text" dir="rtl" lang="ar"></div>
           <div class="full"><label for="f-title-ar">title_ar</label><input id="f-title-ar" type="text" dir="rtl" lang="ar"></div>
+          <div class="full"><label for="f-objective-ar">objective_ar</label><input id="f-objective-ar" type="text" dir="rtl" lang="ar"></div>
+          <div class="full"><label for="f-challenges-ar">challenges_ar <span class="hint">(one per line)</span></label><textarea id="f-challenges-ar" rows="3" dir="rtl" lang="ar"></textarea></div>
           <div class="full"><label for="f-tagline-ar">tagline_ar</label><input id="f-tagline-ar" type="text" dir="rtl" lang="ar"></div>
           <div class="full"><label for="f-problem-ar">problem_ar</label><textarea id="f-problem-ar" dir="rtl" lang="ar"></textarea></div>
           <div class="full"><label for="f-highlights-ar">highlights_ar (Approach) <span class="hint">(one per line)</span></label><textarea id="f-highlights-ar" rows="5" dir="rtl" lang="ar"></textarea></div>
           <div class="full"><label for="f-result-ar">result_ar</label><input id="f-result-ar" type="text" dir="rtl" lang="ar"></div>
+          <div class="full"><label for="f-result-note-ar">result_note_ar</label><textarea id="f-result-note-ar" rows="3" dir="rtl" lang="ar"></textarea></div>
+          <div class="full"><label for="f-ev-caption-ar">evidence caption (Arabic)</label><input id="f-ev-caption-ar" type="text" dir="rtl" lang="ar"></div>
         </div>
       </details>
 
       <fieldset class="guide-box" id="guide-box">
         <legend>Upload the step-by-step guide</legend>
         <p class="hint" style="margin-top:0">Upload your guide as <b>Word (.docx)</b>, <b>Markdown (.md)</b> or <b>HTML</b>. Give every step its own heading, for example
-          <i>Step 1: Set up the workspace</i> as Heading&nbsp;2. It becomes an illustrated guide page in the same owl style as your other guides,
+          <i>Step 1: Set up the workspace</i> as Heading&nbsp;2. It becomes an illustrated guide page in the same style as your other guides,
           with a step map, progress tracking, copy buttons and callouts for lines that start with <i>Check</i>, <i>Pitfall</i>, <i>Commit</i> or <i>Why</i>.</p>
         <div class="grid">
           <div class="full"><label for="g-file">Guide file</label><input id="g-file" type="file" accept=".docx,.md,.markdown,.txt,.html,.htm"></div>
@@ -184,7 +210,7 @@
             <div><label for="g-platform">Platform chip</label><input id="g-platform" type="text" placeholder="Microsoft Fabric"></div>
             <div><label for="g-duration">Time needed</label><input id="g-duration" type="text" placeholder="1–2 weeks, a few hours a day"></div>
             <div class="full"><label for="g-outcomes">What you'll build <span class="hint">(one per line; defaults to the first step titles)</span></label><textarea id="g-outcomes" rows="4"></textarea></div>
-            <div class="full"><label for="g-story-lead">Story: who is the client? <span class="hint">(adds the story card with the owl)</span></label><input id="g-story-lead" type="text" placeholder="Waha Retail (fictional) sells … through 25 branches."></div>
+            <div class="full"><label for="g-story-lead">Story: who is the client? <span class="hint">(adds the story card)</span></label><input id="g-story-lead" type="text" placeholder="Waha Retail (fictional) sells … through 25 branches."></div>
             <div class="full"><label for="g-story-text">Story: what is the problem?</label><textarea id="g-story-text" rows="3"></textarea></div>
             <div><label for="g-story-quote">Story: the key question</label><input id="g-story-quote" type="text" placeholder="Are we growing faster than the market?"></div>
             <div><label for="g-story-by">Asked by</label><input id="g-story-by" type="text" placeholder="Head of finance"></div>
@@ -426,7 +452,8 @@
     'f-id': 'id', 'f-category': 'category', 'f-guide': 'guide_url', 'f-guide-label': 'guide_label',
     'f-category-ar': 'category_ar', 'f-guide-label-ar': 'guide_label_ar', 'f-title': 'title', 'f-tagline': 'tagline', 'f-problem': 'problem',
     'f-result': 'result', 'f-repo': 'repo_url', 'f-demo': 'demo_url', 'f-title-ar': 'title_ar', 'f-tagline-ar': 'tagline_ar', 'f-problem-ar': 'problem_ar',
-    'f-result-ar': 'result_ar'
+    'f-result-ar': 'result_ar', 'f-result-note': 'result_note', 'f-result-note-ar': 'result_note_ar',
+    'f-objective': 'objective', 'f-objective-ar': 'objective_ar', 'f-case': 'case_url'
   };
 
   function openEditor(index) {
@@ -439,9 +466,19 @@
     });
     $('f-highlights').value = Array.isArray(p.highlights) ? p.highlights.join('\n') : (p.highlights || '');
     $('f-highlights-ar').value = Array.isArray(p.highlights_ar) ? p.highlights_ar.join('\n') : (p.highlights_ar || '');
-    $('f-cover').value = Array.isArray(p.cover_steps) ? p.cover_steps.map(function (c) { return [c.icon || '', c.label || '', c.label_ar || ''].join(' | ').replace(/\s\|\s$/, ''); }).join('\n') : '';
+    $('f-type').value = p.type === 'professional' ? 'professional' : 'portfolio';
+    $('f-challenges').value = Array.isArray(p.challenges) ? p.challenges.join('\n') : '';
+    $('f-challenges-ar').value = Array.isArray(p.challenges_ar) ? p.challenges_ar.join('\n') : '';
+    $('f-metrics').value = Array.isArray(p.metrics) ? p.metrics.map(function (m) { return [m.value, m.label || '', m.label_ar || ''].join(' | ').replace(/(\s\|\s)+$/, ''); }).join('\n') : '';
+    var arch = p.architecture || {};
+    $('f-arch').value = Array.isArray(arch.stages) ? arch.stages.map(function (s) { return [s.label || '', s.sub || '', s.tier || s.kind || ''].join(' | ').replace(/(\s\|\s)+$/, ''); }).join('\n') : '';
+    $('f-lanes').value = Array.isArray(arch.lanes) ? arch.lanes.map(function (l) { return [l.label || '', (l.from | 0) + 1, (l.to | 0) + 1, l.kind || ''].join(' | ').replace(/(\s\|\s)+$/, ''); }).join('\n') : '';
     $('f-stack').value = Array.isArray(p.stack) ? p.stack.join(', ') : (p.stack || '');
     $('f-featured').checked = p.featured === true;
+    $('f-fictional').checked = p.fictional === true;
+    var ev = p.evidence || {};
+    $('f-ev-image').value = ev.image || ''; $('f-ev-caption').value = ev.caption || ''; $('f-ev-alt').value = ev.alt || ''; $('f-ev-caption-ar').value = ev.caption_ar || '';
+    $('f-ev-file').value = ''; show('ev-msg', '', '');
     if (index == null) {
       var max = state.projects.reduce(function (m, x) { var o = Number(x.order); return isFinite(o) && o > m ? o : m; }, 0);
       $('f-order').value = max + 1;
@@ -472,17 +509,47 @@
     need(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id), 'id is required: lowercase letters, numbers and single hyphens (e.g. my-fabric-project).', 'f-id');
     var clash = state.projects.some(function (p, i) { return i !== state.editingIndex && p.id === d.id; });
     need(!clash, 'Another project already uses the id “' + d.id + '”. Ids must be unique.', 'f-id');
-    var COVER_ICONS = 'files, clean, merge, star, benchmark, chart, stream, mask, flag, ai, shield, calendar, alert, database, model, rocket'.split(', ');
-    d.cover_steps = d.cover_raw.map(function (ln) {
-      var parts = ln.split('|').map(function (x) { return x.trim(); });
-      var o = { icon: parts[0], label: parts[1] || '' }; if (parts[2]) o.label_ar = parts[2]; return o;
+    d.metrics = d.metrics_raw.map(function (ln) {
+      var p = ln.split('|').map(function (x) { return x.trim(); });
+      var o = { value: p[0] || '', label: p[1] || '' }; if (p[2]) o.label_ar = p[2]; return o;
     });
-    need(d.cover_steps.length === 0 || (d.cover_steps.length >= 2 && d.cover_steps.length <= 4), 'The approach strip needs 2 to 4 lines (or leave it empty).', 'f-cover');
-    d.cover_steps.forEach(function (c, i) {
-      need(COVER_ICONS.indexOf(c.icon) !== -1, 'Approach line ' + (i + 1) + ': unknown icon “' + c.icon + '”. Use one of: ' + COVER_ICONS.join(', ') + '.', 'f-cover');
-      need(c.label.length > 0 && c.label.length <= 24, 'Approach line ' + (i + 1) + ': add an English label of up to 24 characters.', 'f-cover');
+    need(d.metrics.length <= 4, 'Use up to 4 outcome metrics.', 'f-metrics');
+    d.metrics.forEach(function (m, i) {
+      need(m.value.length > 0 && m.value.length <= 12, 'Metric ' + (i + 1) + ': the value must be 1–12 characters (e.g. 26.67%, 8 / 30, < 1 min).', 'f-metrics');
+      need(m.label.length > 0 && m.label.length <= 70, 'Metric ' + (i + 1) + ': add an English label of up to 70 characters.', 'f-metrics');
     });
+    var TIERS = ['bronze', 'silver', 'gold'], ROLES = ['source', 'serve'];
+    d.stages = d.arch_raw.map(function (ln) {
+      var p = ln.split('|').map(function (x) { return x.trim(); });
+      var o = { label: p[0] || '' }; if (p[1]) o.sub = p[1];
+      if (p[2]) { if (TIERS.indexOf(p[2].toLowerCase()) !== -1) o.tier = p[2].toLowerCase(); else o.kind = p[2].toLowerCase(); }
+      return o;
+    });
+    need(d.stages.length === 0 || (d.stages.length >= 2 && d.stages.length <= 6), 'Architecture needs 2 to 6 stages (or leave it empty).', 'f-arch');
+    d.stages.forEach(function (s, i) {
+      need(s.label.length > 0 && s.label.length <= 16, 'Stage ' + (i + 1) + ': label of 1–16 characters (it has to fit a small box).', 'f-arch');
+      need(!s.sub || s.sub.length <= 18, 'Stage ' + (i + 1) + ': caption of up to 18 characters.', 'f-arch');
+      need(!s.kind || ROLES.indexOf(s.kind) !== -1, 'Stage ' + (i + 1) + ': the third part must be bronze, silver, gold, source or serve.', 'f-arch');
+    });
+    d.lanes = d.lanes_raw.map(function (ln) {
+      var p = ln.split('|').map(function (x) { return x.trim(); });
+      var o = { label: p[0] || '', from: parseInt(p[1], 10) - 1, to: parseInt(p[2], 10) - 1 }; if (p[3]) o.kind = p[3].toLowerCase(); return o;
+    });
+    need(d.lanes.length <= 3, 'Use up to 3 architecture lanes.', 'f-lanes');
+    need(!d.lanes.length || d.stages.length, 'Lanes need architecture stages.', 'f-lanes');
+    d.lanes.forEach(function (l, i) {
+      need(l.label.length > 0 && l.label.length <= 60, 'Lane ' + (i + 1) + ': add a label of up to 60 characters.', 'f-lanes');
+      need(l.from >= 0 && l.to >= l.from && l.to < d.stages.length, 'Lane ' + (i + 1) + ': from/to must be stage numbers between 1 and ' + d.stages.length + ', with from ≤ to.', 'f-lanes');
+      need(!l.kind || l.kind === 'boundary' || l.kind === 'control', 'Lane ' + (i + 1) + ': kind must be boundary, control or empty.', 'f-lanes');
+    });
+    need(d.lanes.filter(function (l) { return l.kind === 'boundary'; }).length <= 1, 'Only one lane can be a boundary.', 'f-lanes');
+    need(d.challenges.length <= 3, 'Keep challenges to 3 (the card shows 3).', 'f-challenges');
+    need(!d.case_url || isHttpUrl(d.case_url) || /^case\.html\?p=[a-z0-9]+(-[a-z0-9]+)*$/.test(d.case_url), 'Case study link must be empty, case.html?p=<project-id>, or start with https://', 'f-case');
+    need(d.objective.length <= 300, 'Objective should be one sentence (max 300 characters).', 'f-objective');
     need(d.stack.length <= 12, 'Keep the stack to 12 items or fewer.', 'f-stack');
+    need(!d.ev_image || isHttpUrl(d.ev_image) || /^assets\/[A-Za-z0-9_\-./]+\.(png|jpe?g|webp)$/i.test(d.ev_image), 'Evidence screenshot must be an https:// link or a path like assets/evidence/my-project.jpg', 'f-ev-image');
+    need(!d.ev_image || d.ev_alt.length > 0 || d.ev_caption.length > 0, 'Add a caption or alt text for the evidence screenshot.', 'f-ev-alt');
+    need(d.result_note.length <= 600, 'Keep the measurement note under 600 characters.', 'f-result-note');
     need(d.title.length > 0, 'Title is required.', 'f-title');
     need(d.title.length <= 140, 'Title is too long (max 140 characters).', 'f-title');
     need(d.tagline.length > 0, 'Tagline is required.', 'f-tagline');
@@ -510,10 +577,14 @@
       repo_url: $('f-repo').value.trim(), guide_url: $('f-guide').value.trim(), guide_label: $('f-guide-label').value.trim(),
       category: $('f-category').value.trim(), category_ar: $('f-category-ar').value.trim(), guide_label_ar: $('f-guide-label-ar').value.trim(), demo_url: $('f-demo').value.trim(),
       order: $('f-order').value.trim(), featured: $('f-featured').checked,
-      cover_raw: lines($('f-cover').value),
+      metrics_raw: lines($('f-metrics').value), arch_raw: lines($('f-arch').value), lanes_raw: lines($('f-lanes').value),
+      challenges: lines($('f-challenges').value), challenges_ar: lines($('f-challenges-ar').value),
+      objective: $('f-objective').value.trim(), objective_ar: $('f-objective-ar').value.trim(), case_url: $('f-case').value.trim(), type: $('f-type').value,
       stack: $('f-stack').value.split(',').map(function (x) { return x.trim(); }).filter(Boolean),
       title_ar: $('f-title-ar').value.trim(), tagline_ar: $('f-tagline-ar').value.trim(), problem_ar: $('f-problem-ar').value.trim(),
-      highlights_ar: lines($('f-highlights-ar').value), result_ar: $('f-result-ar').value.trim()
+      highlights_ar: lines($('f-highlights-ar').value), result_ar: $('f-result-ar').value.trim(),
+      result_note: $('f-result-note').value.trim(), result_note_ar: $('f-result-note-ar').value.trim(), fictional: $('f-fictional').checked,
+      ev_image: $('f-ev-image').value.trim(), ev_caption: $('f-ev-caption').value.trim(), ev_caption_ar: $('f-ev-caption-ar').value.trim(), ev_alt: $('f-ev-alt').value.trim()
     };
 
     document.querySelectorAll('.field-error').forEach(function (n) { n.classList.remove('field-error'); n.removeAttribute('aria-invalid'); });
@@ -528,19 +599,25 @@
     // Start from the existing object so any extra fields you added by hand are kept.
     var base = state.editingIndex == null ? {} : Object.assign({}, state.projects[state.editingIndex]);
     var out = {
-      id: d.id, title: d.title, category: d.category, category_ar: d.category_ar, cover_steps: d.cover_steps.length ? d.cover_steps : undefined, tagline: d.tagline, problem: d.problem,
-      highlights: d.highlights, result: d.result, stack: d.stack.length ? d.stack : undefined, repo_url: d.repo_url, guide_url: d.guide_url, guide_label: d.guide_label, guide_label_ar: d.guide_label_ar, demo_url: d.demo_url,
+      id: d.id, type: d.type, title: d.title, category: d.category, category_ar: d.category_ar, tagline: d.tagline, problem: d.problem,
+      objective: d.objective, objective_ar: d.objective_ar, case_url: d.case_url,
+      challenges: d.challenges.length ? d.challenges : undefined, challenges_ar: d.challenges_ar.length ? d.challenges_ar : undefined,
+      metrics: d.metrics.length ? d.metrics : undefined,
+      architecture: d.stages.length ? (d.lanes.length ? { stages: d.stages, lanes: d.lanes } : { stages: d.stages }) : undefined,
+      highlights: d.highlights, result: d.result, result_note: d.result_note, result_note_ar: d.result_note_ar,
+      fictional: d.fictional || undefined,
+      evidence: d.ev_image ? Object.assign({ image: d.ev_image }, d.ev_caption ? { caption: d.ev_caption } : {}, d.ev_caption_ar ? { caption_ar: d.ev_caption_ar } : {}, d.ev_alt ? { alt: d.ev_alt } : {}) : undefined, stack: d.stack.length ? d.stack : undefined, repo_url: d.repo_url, guide_url: d.guide_url, guide_label: d.guide_label, guide_label_ar: d.guide_label_ar, demo_url: d.demo_url,
       featured: d.featured, order: d.order === '' ? undefined : Number(d.order),
       title_ar: d.title_ar, tagline_ar: d.tagline_ar, problem_ar: d.problem_ar,
       highlights_ar: d.highlights_ar, result_ar: d.result_ar
     };
     Object.keys(out).forEach(function (k) { base[k] = out[k]; });
     // Drop empty optional fields to keep the JSON tidy.
-    ['stack', 'cover_steps', 'category_ar', 'guide_url', 'guide_label', 'guide_label_ar', 'demo_url', 'order', 'title_ar', 'tagline_ar', 'problem_ar', 'result_ar']
+    ['result_note', 'result_note_ar', 'fictional', 'evidence', 'stack', 'objective', 'objective_ar', 'case_url', 'challenges', 'challenges_ar', 'metrics', 'architecture', 'category_ar', 'guide_url', 'guide_label', 'guide_label_ar', 'demo_url', 'order', 'title_ar', 'tagline_ar', 'problem_ar', 'result_ar']
       .forEach(function (k) { if (base[k] === '' || base[k] === undefined) delete base[k]; });
     if (!base.highlights_ar.length) delete base.highlights_ar;
     // Tools, code and screenshots are no longer shown on cards, so old fields are dropped.
-    ['platform', 'code_snippet', 'image', 'image_alt', 'image_alt_ar'].forEach(function (k) { delete base[k]; });
+    ['platform', 'code_snippet', 'image', 'image_alt', 'image_alt_ar', 'cover_steps'].forEach(function (k) { delete base[k]; });
 
     if (state.editingIndex == null) state.projects.push(base); else state.projects[state.editingIndex] = base;
     setDirty(true);
@@ -591,6 +668,50 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   }
 
+  /* ---------- evidence screenshot upload ---------- */
+  function resizeToJpeg(file, maxW) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function () {
+        var scale = Math.min(1, maxW / img.naturalWidth);
+        var c = document.createElement('canvas');
+        c.width = Math.round(img.naturalWidth * scale); c.height = Math.round(img.naturalHeight * scale);
+        var ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        resolve(c.toDataURL('image/jpeg', 0.86).split(',')[1]);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('That file could not be read as an image.')); };
+      img.src = url;
+    });
+  }
+  $('f-ev-upload').addEventListener('click', function () {
+    var file = $('f-ev-file').files && $('f-ev-file').files[0];
+    var id = $('f-id').value.trim(), token = getToken();
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) { show('ev-msg', 'err', 'Fill in the project id first.'); return; }
+    if (!file) { show('ev-msg', 'err', 'Choose a screenshot first.'); return; }
+    if (!token) { show('ev-msg', 'err', 'No token in this tab. Paste it in step 1, or put the image in assets/evidence/ yourself and type its path above.'); return; }
+    var path = 'assets/evidence/' + id + '.jpg';
+    var owner = $('owner').value.trim(), repo = $('repo').value.trim(), branch = $('branch').value.trim();
+    var url = API + '/repos/' + encodeURIComponent(owner) + '/' + encodeURIComponent(repo) + '/contents/' + path;
+    $('f-ev-upload').disabled = true;
+    show('ev-msg', 'ok', 'Resizing and uploading…');
+    resizeToJpeg(file, 1600).then(function (b64) {
+      return fetch(url + '?ref=' + encodeURIComponent(branch), { headers: headers(token), cache: 'no-store' })
+        .then(function (r) { return r.status === 404 ? null : r.json().then(function (b) { if (!r.ok) throw new Error(explain(r.status, b)); return b.sha; }); })
+        .then(function (sha) {
+          var body = { message: (sha ? 'Update' : 'Add') + ' evidence screenshot: ' + id, content: b64, branch: branch };
+          if (sha) body.sha = sha;
+          return fetch(url, { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, headers(token)), body: JSON.stringify(body) })
+            .then(function (r) { return r.json().catch(function () { return {}; }).then(function (b) { if (!r.ok) throw new Error(explain(r.status, b)); }); });
+        });
+    }).then(function () {
+      $('f-ev-image').value = path;
+      show('ev-msg', 'ok', 'Uploaded to ' + path + '. Add a caption, then Apply changes and Save to GitHub.');
+    }).catch(function (e) { show('ev-msg', 'err', e.message || String(e)); })
+      .then(function () { $('f-ev-upload').disabled = false; });
+  });
+
   /* ---------- guide upload ---------- */
   var draftGuide = null;
   var LAYER_LABELS = window.GuideConverter ? window.GuideConverter.LAYER_NAMES : {};
@@ -615,7 +736,7 @@
     var real = draftGuide.steps.filter(function (s) { return s.num != null; });
     var p = document.createElement('p'); p.className = 'g-summary';
     p.textContent = 'Found ' + real.length + ' steps' + (draftGuide.steps.length > real.length ? ' + troubleshooting' : '') +
-      '. Check each step\'s stage, goal and owl tip (optional) below, then preview.';
+      '. Check each step\'s stage, goal and tip (optional) below, then preview.';
     box.appendChild(p);
     var wrap = document.createElement('div'); wrap.className = 'table-wrap';
     var table = document.createElement('table'); table.className = 'g-steps-table';

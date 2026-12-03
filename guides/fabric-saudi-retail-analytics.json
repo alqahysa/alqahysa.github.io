@@ -14,7 +14,7 @@
   "Incremental loads with watermarks + MERGE",
   "Saudi calendar and SAMA market benchmark",
   "Scheduled pipelines with Telegram alerts",
-  "5 automated data-quality checks",
+  "12 automated data-quality checks",
   "Dev → Prod deployment pipeline"
  ],
  "outcomes_ar": [
@@ -22,7 +22,7 @@
   "تحميل تزايدي بالعلامات المائية وMERGE",
   "تقويم سعودي ومقارنة بسوق ساما",
   "خطوط مجدولة مع تنبيهات Telegram",
-  "5 فحوصات آلية لجودة البيانات",
+  "12 فحصًا آليًا لجودة البيانات",
   "خط نشر من التطوير إلى الإنتاج"
  ],
  "architecture": {
@@ -7006,7 +7006,7 @@
    "creates": [
     "nb_04_quality_checks",
     "dq_results",
-    "5 checks"
+    "12 checks"
    ]
   },
   {

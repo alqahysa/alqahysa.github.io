@@ -1,34 +1,39 @@
 # alqahysa.github.io
 
-Personal portfolio of **Sarah A. AlQahtani**, Data & AI Engineering enthusiast, with a black-owl mascot. It's built with plain HTML, CSS and JavaScript, needs no build step, and is hosted on GitHub Pages.
+Personal portfolio of **Sarah A. AlQahtani**, Data Engineer | Financial Data & Cloud Architecture. Plain HTML, CSS and JavaScript, no build step, hosted on GitHub Pages. Design system: **Desert Rose · Architectural Intelligence** (see `DESIGN.md` and `styleguide.html`).
 
 Live site: https://alqahysa.github.io
 
 ```
-index.html      page structure (owl hero scene, approach-based skills, projects section, about/contact)
-styles.css      all styling (light/dark, responsive, RTL-ready)
-app.js          theme, English/Arabic toggle, the owl's tips + eye tracking, renders projects.json
-projects.json   ALL project content lives here
-guide.html      the step-by-step guide page (one page for every guide: guide.html?p=<id>)
-guide.css       guide-only styling (diagrams, steps, progress owl)
-guide.js        renders a guide from guides/<id>.json
-guides/         one JSON file per guide
-admin.html      optional form UI that edits projects.json through the GitHub API
-assets/         favicon.svg, og-image.png (social preview), cv.pdf
-.nojekyll       tells GitHub Pages to serve files as-is
+index.html       home: hero (owl emblem + reference architecture), highlights, projects, skills, about, contact
+case.html        case-study template, one page for every project: case.html?p=<id>
+case.js/.css     renders cases/<id>.json (or a shorter case study from projects.json)
+cases/           one long-form case study per project (optional)
+guide.html       step-by-step implementation guide: guide.html?p=<id>
+guide.js/.css    renders guides/<id>.json
+guides/          one JSON file per guide
+diagram.js/.css  the shared architecture-diagram renderer (guides, case studies, style guide)
+tokens.css       design tokens: colours (light + dark), fonts, type scale, spacing, radii, shadows
+styles.css       site components (header, hero, cards, skills, timeline, footer)
+app.js           home page: theme, English/Arabic, renders projects.json
+projects.json    ALL project card content lives here
+admin.html       optional form UI that edits projects.json through the GitHub API
+styleguide.html  logos, palette, type, components, diagram system (noindex)
+assets/          brand/ (owl SVGs), fonts/ (self-hosted, OFL), logos/, favicon.svg, og-image.png, cv.pdf
+.nojekyll        tells GitHub Pages to serve files as-is
 ```
 
 ---
 
 ## Managing projects
 
-Every project card on the site comes from `projects.json`. The file is a JSON **array** `[ ... ]` with one `{ ... }` object per project. You never need to touch the HTML or JavaScript.
+Every project card comes from `projects.json`, a JSON **array** `[ ... ]` with one `{ ... }` object per project. You never need to touch the HTML or JavaScript.
 
-Cards are sorted with **featured projects first**, then by `order` (lowest first), then by title. The layout adapts to any number of projects: with 0 projects it shows a friendly "coming soon" message, and if the file is missing or invalid it shows an error message with a link to GitHub. The page is never blank.
+Cards are sorted with **featured projects first**, then by `order` (lowest first). The grid adapts to any number of projects (0 to 10+): with none it shows a "new case studies are on the way" message, and if the file is missing or invalid it shows an error with a link to GitHub. The page is never blank.
 
 ### Add a project
 
-1. Open `projects.json` (on GitHub: open the file → pencil icon ✏️).
+1. Open `projects.json` (on GitHub: open the file → pencil icon ✏️), or use `admin.html`.
 2. Put a comma after the closing `}` of the last project.
 3. Paste the template below after that comma, before the final `]`, and fill it in.
 4. Give it a **unique `id`** and an `order` number.
@@ -36,37 +41,53 @@ Cards are sorted with **featured projects first**, then by `order` (lowest first
 
 ### Update a project
 
-Edit the values inside that project's `{ ... }` block. To reorder projects, change their `order` numbers. To pin a project to the top, set `"featured": true`.
+Edit the values inside that project's `{ ... }` block. To reorder, change `order`. To pin to the top, set `"featured": true`.
 
 ### Delete a project
 
-Remove the project's whole `{ ... }` block **and the comma that separated it** from its neighbour. The last project in the array must **not** have a comma after its `}`.
+Remove the project's whole `{ ... }` block **and the comma that separated it** from its neighbour. The last project must **not** have a comma after its `}`. Delete `cases/<id>.json` and `guides/<id>.json` too if they exist.
 
 ### Copy-paste template
 
 ```json
 {
   "id": "my-new-project",
+  "type": "portfolio",
   "title": "Project title",
   "category": "Data Engineering",
-  "cover_steps": [
-    { "icon": "files", "label": "Monthly files", "label_ar": "ملفات شهرية" },
-    { "icon": "clean", "label": "Clean & reconcile", "label_ar": "تنظيف ومطابقة" },
-    { "icon": "star", "label": "Star schema", "label_ar": "نموذج نجمي" },
-    { "icon": "benchmark", "label": "Report vs market", "label_ar": "تقرير مقارن بالسوق" }
-  ],
+  "objective": "One sentence: what the project sets out to do.",
   "tagline": "One sentence that says what it does for the business.",
   "problem": "Two or three sentences describing the business problem.",
-  "highlights": [
-    "Approach point 1: what you did and why",
-    "Approach point 2",
-    "Approach point 3"
+  "challenges": [
+    "Key engineering challenge 1",
+    "Key engineering challenge 2",
+    "Key engineering challenge 3"
   ],
-  "result": "One sentence with a number, e.g. Monthly reporting went from 3 days to 20 minutes.",
+  "metrics": [
+    { "value": "8 / 30", "label": "events re-delinquent within 30 days (26.67%)" },
+    { "value": "12", "label": "data-quality checks per run" }
+  ],
+  "architecture": {
+    "stages": [
+      { "label": "Sources", "sub": "files + API", "kind": "source" },
+      { "label": "Bronze", "sub": "raw Delta", "tier": "bronze" },
+      { "label": "Silver", "sub": "validated", "tier": "silver" },
+      { "label": "Gold", "sub": "star schema", "tier": "gold" },
+      { "label": "Power BI", "sub": "Direct Lake", "kind": "serve" }
+    ],
+    "lanes": [
+      { "label": "Unity Catalog · my_catalog", "from": 1, "to": 3, "kind": "boundary" },
+      { "label": "Orchestration · daily · alert on failure", "from": 0, "to": 4 }
+    ]
+  },
+  "highlights": ["Approach point 1", "Approach point 2"],
+  "result": "One sentence with a number.",
+  "result_note": "Optional: how the result is measured (numerator ÷ denominator, any limits).",
+  "evidence": { "image": "assets/evidence/my-new-project.jpg", "caption": "What this screenshot proves", "alt": "Describe the screenshot" },
+  "fictional": true,
   "stack": ["Microsoft Fabric", "PySpark", "Delta Lake", "Power BI"],
   "repo_url": "https://github.com/alqahysa/my-new-project",
-  "guide_url": "https://claude.ai/artifact/your-guide-link",
-  "demo_url": "",
+  "guide_url": "guide.html?p=my-new-project",
   "featured": false,
   "order": 3
 }
@@ -74,31 +95,48 @@ Remove the project's whole `{ ... }` block **and the comma that separated it** f
 
 ### Field reference
 
-Every card has the same design and size: a night-sky header where the owl sits at the start of the project's **approach strip** (2–4 illustrated stops), then **Problem → Approach → Result**, then the buttons. Cards describe the approach and the result, then list the **Stack** as badges with logos. Code snippets and screenshots belong in the repo and the guide.
+Every card has the same structure: category and type badges, title, objective, a small **architecture diagram** drawn from `architecture`, up to 3 **key engineering challenges**, **outcome metrics**, technologies with logos, and the **View Case Study** / **GitHub** / **Implementation guide** links. Details belong on the case-study page.
 
 | Field | Required | Notes |
 |---|---|---|
-| `id` | yes | Unique. Lowercase letters, numbers, hyphens (`retail-forecast-v2`). |
-| `title` | yes | A project without a title is skipped. Keep tool names out of it. |
-| `category` | yes | For example `Data Engineering`, `AI / Machine Learning`, `Analytics & BI`. It sets the cover drawing (pipeline, AI network or bars), and filter buttons appear automatically once there are 2+ categories. |
-| `cover_steps` | recommended | 2–4 stops for the card header, each `{ "icon", "label", "label_ar" }`. Keep labels short (up to ~24 characters). Icons: files, clean, merge, star, benchmark, chart, stream, mask, flag, ai, shield, calendar, alert, database, model, rocket. Without it, the header shows a drawing based on the category. |
-| `tagline` | recommended | One sentence. |
-| `problem` | recommended | 2–3 sentences: the business problem. |
-| `highlights` | recommended | The **Approach**: 3–4 short points on what you did and why. The card shows up to 4. |
-| `result` | recommended | One sentence, ideally with a number. |
-| `stack` | recommended | Array of technologies, shown as badges. A known name gets its logo from `assets/logos/`; any other name gets a neutral icon. To add a logo, see `assets/logos/README.md`. |
-| `repo_url` | recommended | Must start with `https://`. Adds a **Code repo** button. |
-| `guide_url` | recommended | Link to the step-by-step guide. Adds a gold **Do it yourself** button. |
-| `guide_label` | optional | Custom text for the guide button (default “Do it yourself”). |
-| `demo_url` | optional | Adds a "Live demo" button. |
-| `featured` | optional | `true` / `false` (no quotes). Featured projects are shown first. |
-| `order` | optional | A number (no quotes). Lower numbers show first. |
+| `id` | yes | Unique. Lowercase letters, numbers, hyphens (`retail-forecast-v2`). Also names `cases/<id>.json` and `guides/<id>.json`. |
+| `title` | yes | A project without a title is skipped. |
+| `type` | recommended | `portfolio` (independent project) or `professional` (work for an employer or client). Shown as a badge. |
+| `category` | yes | For example `Data Engineering`. Filter buttons appear once there are 2+ categories. |
+| `objective` | recommended | One sentence under the title. Falls back to `tagline`. |
+| `challenges` | recommended | Up to 3 short lines. Falls back to `highlights`. |
+| `metrics` | recommended | Up to 4 `{ "value", "label", "label_ar" }`. Real numbers only, with their base (8 / 30, not just a percentage). Without metrics the card shows `result`. |
+| `architecture` | recommended | `stages`: 2–6 boxes left to right, each `{ "label", "sub", "tier": bronze/silver/gold, "kind": source/serve }`. Keep labels under ~16 characters. `lanes` (optional, up to 3): `{ "label", "from", "to", "kind" }` where from/to are stage positions starting at **0**; `kind: "boundary"` draws a dashed box around those stages (one per diagram), `"control"` a copper bar, nothing a dashed bar below. |
+| `case_url` | optional | Defaults to `case.html?p=<id>`. |
+| `problem`, `highlights`, `result`, `result_note` | optional | Used by the case-study page when there is no `cases/<id>.json`; `result_note` also shows under the metrics. |
+| `evidence` | recommended | One screenshot that proves the result: `{ "image", "caption", "alt" }`. Upload it from the admin page (saved as `assets/evidence/<id>.jpg`). |
+| `fictional` | optional | `true` shows a *Fictional client · synthetic data* badge. |
+| `stack` | recommended | Technologies, shown as badges with logos from `assets/logos/` when known. |
+| `repo_url` | recommended | Must start with `https://`. |
+| `guide_url` | recommended | `guide.html?p=<id>` or any `https://` link. |
+| `guide_label` | optional | Custom text for the guide link (default “Implementation guide”). |
+| `demo_url` | optional | Adds a "Live demo" link. |
+| `featured` / `order` | optional | Sorting. |
 
-Optional or empty fields are simply left off the card. You can delete them from the object, or leave them as `""` or `[]`.
+**Arabic (optional):** add `_ar` versions (`title_ar`, `category_ar`, `objective_ar`, `challenges_ar`, `tagline_ar`, `problem_ar`, `highlights_ar`, `result_ar`, `result_note_ar`, `guide_label_ar`, and `label_ar` inside metrics and stages). Missing Arabic falls back to English.
 
-**Arabic (optional):** add `title_ar`, `category_ar`, `tagline_ar`, `problem_ar`, `highlights_ar`, `result_ar` and `guide_label_ar`. These are shown when a visitor switches to العربية. Any missing Arabic field falls back to the English one.
+### Case studies
 
-**Step-by-step guides:** each project links to its guide with `guide_url`. For a guide hosted on this site, use `guide.html?p=<project-id>` (see *Step-by-step guide pages* below). Any `https://` link also works; if it's a Claude artifact, share it publicly so visitors don't hit a sign-in page.
+`case.html?p=<id>` shows the long-form case study. It reads `cases/<id>.json` if it exists; otherwise it builds a shorter one from the project's fields in `projects.json`.
+
+```json
+{
+  "id": "my-new-project",
+  "updated": "2026-12",
+  "facts": [ { "k": "Type", "v": "Independent portfolio project" }, { "k": "Platform", "v": "…" } ],
+  "sections": [
+    { "key": "summary", "blocks": [ { "type": "p", "text": "…" }, { "type": "metrics" } ] },
+    { "key": "decisions", "blocks": [ { "type": "table", "head": ["Decision", "Why", "Trade-off"], "rows": [["…", "…", "…"]] } ] }
+  ]
+}
+```
+
+Section `key`s get a standard heading (English and Arabic): `summary, context, problem, requirements, sources, architecture, modeling, grain, approach, decisions, tradeoffs, quality, security, incremental, orchestration, monitoring, testing, cicd, performance, cost, results, lessons, future`. Use only the sections the project really covers; give a section a `title` to override its heading. Block types: `p`, `ul`, `ol`, `table`, `callout` (`kind`: note, limit, decision), `metrics` (from projects.json) and `diagram` (same format as guide diagrams). Every text field accepts an `_ar` twin. The stack and the repository/guide links are added automatically.
 
 ### ⚠️ Validate before you commit
 
@@ -130,17 +168,17 @@ If you don't want the admin page at all, just delete `admin.html`. Nothing else 
 
 ## Step-by-step guide pages
 
-Every guide uses the same page, `guide.html`, which reads its content from `guides/<id>.json`. For example, `guide.html?p=fabric-saudi-retail-analytics` opens `guides/fabric-saudi-retail-analytics.json`. The page gives every guide the owl theme automatically:
+Every guide uses the same page, `guide.html`, which reads its content from `guides/<id>.json`. For example, `guide.html?p=fabric-saudi-retail-analytics` opens `guides/fabric-saudi-retail-analytics.json`. The page gives every guide the same Desert Rose design automatically:
 
-- **Hero with a progress owl.** Visitors tick **Mark step as done**. The ring fills, and at 100% the owl puts on a graduation cap. Progress is saved in the visitor's own browser.
+- **Hero with a progress ring.** Visitors tick **Mark step as done** and the ring fills. Progress is saved in the visitor's own browser.
 - **Interactive architecture map.** Boxes with a gold *Step N* tag jump to that step when clicked.
 - **Step list.** It highlights where you are, shows ✓ for finished steps, and has *Expand all / Collapse all*.
-- **Step cards.** Each has an owl tip, copy buttons on every code block, long code folded behind *Show all*, scrollable tables, and *Previous / Next* buttons.
+- **Step cards.** Each has a tip, copy buttons on every code block, long code folded behind *Show all*, scrollable tables, and *Previous / Next* buttons.
 - **Diagrams and a run player.** These come from the guide JSON.
 
 ### Upload a guide from the admin page (easiest)
 
-You can write a guide in Word or Markdown and let the admin page turn it into a guide page in the owl style:
+You can write a guide in Word or Markdown and let the admin page turn it into a guide page in the same style:
 
 1. Write the guide with **one heading per step**, for example *Step 1: Set up the workspace* as Heading 2 (Heading 1 also works). Anything before the first step becomes the introduction, and a heading called *Troubleshooting* or *FAQ* becomes the help section.
 2. Optional touches the converter recognises:
@@ -149,9 +187,9 @@ You can write a guide in Word or Markdown and let the admin page turn it into a 
    - Lines starting with **Cell 1:**, **Cell 2:** and so on become notebook-cell labels.
    - Code blocks get copy buttons, and folder trees (├──) become file-tree drawings. Tables and links are kept.
 3. In **admin.html**, open the project with **Edit** (or **+ Add project**) and fill in its id. Under **Upload the step-by-step guide**, choose your `.docx`, `.md` or `.html` file.
-4. Check the table of steps. You can change each step's stage (it sets the icon and colour), its goal, and add an owl tip. *Guide details* adds the story card, platform and time chips, and the "What you'll build" list.
+4. Check the table of steps. You can change each step's stage (it sets the icon and colour), its goal, and add a tip. *Guide details* adds the story card, platform and time chips, and the "What you'll build" list.
 5. Click **Preview the guide page**, then **Save guide to GitHub**. This writes `guides/<id>.json`.
-6. Click **Apply changes**, then **Save to GitHub**, so the card's **Do it yourself** button points to the guide.
+6. Click **Apply changes**, then **Save to GitHub**, so the card's **Implementation guide** link points to the guide.
 
 No token? Use **Download guide JSON**, put the file in `guides/` and commit it.
 
@@ -180,7 +218,7 @@ The converter adds a clickable map of the steps automatically. Hand-drawn diagra
   "steps": [
     {
       "id": "step-1", "num": "1", "title": "First step", "layer": "setup",
-      "tip": "One practical owl tip.",
+      "tip": "One practical tip.",
       "blocks": [
         { "type": "p", "segs": [{ "t": "Explain the step. Use " }, { "t": "inline code", "c": 1 }, { "t": " like this." }] },
         { "type": "ol", "items": [[{ "type": "p", "segs": [{ "t": "Do this first" }] }], [{ "type": "p", "segs": [{ "t": "Then this" }] }]] },

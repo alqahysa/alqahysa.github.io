@@ -1,0 +1,617 @@
+{
+ "id": "databricks-najd-bank-redelinquency",
+ "updated": "2026-12",
+ "facts": [
+  {
+   "k": "Type",
+   "k_ar": "النوع",
+   "v": "Independent portfolio project",
+   "v_ar": "مشروع مستقل ضمن ملف الأعمال"
+  },
+  {
+   "k": "Data",
+   "k_ar": "البيانات",
+   "v": "Synthetic sample: 30 delinquency events, snapshot 31 Oct 2026",
+   "v_ar": "عيّنة تجريبية: 30 حدث تأخّر، لقطة بتاريخ 31 أكتوبر 2026"
+  },
+  {
+   "k": "Platform",
+   "k_ar": "المنصة",
+   "v": "Azure Databricks, ADLS Gen2, Unity Catalog",
+   "v_ar": "Azure Databricks وADLS Gen2 وUnity Catalog"
+  },
+  {
+   "k": "Scope",
+   "k_ar": "النطاق",
+   "v": "Model → pipeline → CI/CD → Genie and dashboard, built solo",
+   "v_ar": "من النموذج إلى الخط فـCI/CD ثم Genie ولوحة المعلومات، بناء فردي"
+  }
+ ],
+ "sections": [
+  {
+   "key": "summary",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A governed Azure Databricks lakehouse that finds borrowers who cure a missed installment and then miss again within 30 days, and shows which branches and products drive it, through a published dashboard and a Genie space business users can question in plain English."
+    },
+    {
+     "type": "metrics"
+    },
+    {
+     "type": "callout",
+     "kind": "note",
+     "text": "Najd National Bank is fictional and the data is a small synthetic sample. The percentages describe that sample only."
+    }
+   ]
+  },
+  {
+   "key": "context",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The bank runs personal finance, auto finance, credit cards and home finance (Murabaha, Tawarruq and Ijara) through branches in eight Saudi cities. When a customer misses an installment, collections chase them until they are current again, and that is counted as a win."
+    }
+   ]
+  },
+  {
+   "key": "problem",
+   "blocks": [
+    {
+     "type": "ul",
+     "items": [
+      "Many cured customers miss again within a month. Each repeat raises expected credit losses under IFRS 9, so provisions go up.",
+      "The same customers go back to the same collectors, which wastes team capacity.",
+      "SAMA reviews arrears and provisioning, and the bank cannot explain repeat rates by product or region because core-banking data and spreadsheets disagree."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "requirements",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Three goals were agreed with the business user, with a worked example signed off before any code (cured 12 July, missed 27 July = re-delinquent):"
+    },
+    {
+     "type": "ol",
+     "items": [
+      "Identify 30-day re-delinquencies: a new missed installment whose due date falls 0–30 days after the same customer cured the previous delinquency on the same product.",
+      "Highlight the products and customer segments (Retail / Affluent / Private, Saudi / Expat) that drive most of them.",
+      "Compare performance across branches, relationship managers and regions."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "sources",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Entity",
+      "Bronze table",
+      "Silver table"
+     ],
+     "rows": [
+      [
+       "Customers",
+       "banking.bronze.cbs_customer",
+       "banking.silver.dim_customer"
+      ],
+      [
+       "Branches",
+       "banking.bronze.cbs_branch",
+       "banking.silver.dim_branch"
+      ],
+      [
+       "Products",
+       "banking.bronze.cbs_product",
+       "banking.silver.dim_product"
+      ],
+      [
+       "Repayments / delinquency events",
+       "banking.bronze.cbs_repayment",
+       "banking.silver.fact_repayment"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "In production a core banking system would feed a nightly Azure Data Factory extract into ADLS staging. Here those two boxes are simulated by uploading CSV files to the same staging folders; everything from staging onward is real."
+    }
+   ]
+  },
+  {
+   "key": "architecture",
+   "blocks": [
+    {
+     "type": "diagram",
+     "spec": {
+      "type": "flow",
+      "title": "Nightly core-banking extracts become re-delinquency KPIs",
+      "colW": 230,
+      "cols": 3,
+      "groups": [
+       {
+        "label": "Real source · simulated here by uploading CSVs",
+        "nodes": [
+         "core",
+         "adf",
+         "stg"
+        ],
+        "dashed": true
+       },
+       {
+        "label": "Azure Databricks · Unity Catalog: banking · Lakeflow Job",
+        "nodes": [
+         "br",
+         "sv",
+         "gd"
+        ],
+        "main": true
+       }
+      ],
+      "nodes": [
+       {
+        "id": "core",
+        "col": 0,
+        "row": 0,
+        "label": "Core banking system",
+        "sub": "customers, loans, arrears"
+       },
+       {
+        "id": "adf",
+        "col": 1,
+        "row": 0,
+        "label": "Azure Data Factory",
+        "sub": "nightly extract, CSV per entity"
+       },
+       {
+        "id": "stg",
+        "col": 2,
+        "row": 0,
+        "label": "ADLS Gen2 staging",
+        "sub": "data/staging/[entity]/",
+        "step": "8"
+       },
+       {
+        "id": "br",
+        "col": 0,
+        "row": 1,
+        "label": "Bronze",
+        "sub": "Auto Loader · banking.bronze",
+        "step": "9",
+        "tone": "bronze"
+       },
+       {
+        "id": "sv",
+        "col": 1,
+        "row": 1,
+        "label": "Silver",
+        "sub": "dedupe, ID masking, MERGE",
+        "step": "10",
+        "tone": "silver"
+       },
+       {
+        "id": "gd",
+        "col": 2,
+        "row": 1,
+        "label": "Gold",
+        "sub": "30-day flag + KPI table",
+        "step": "11",
+        "tone": "gold",
+        "main": true
+       },
+       {
+        "id": "one",
+        "col": 0,
+        "row": 2,
+        "label": "Databricks One",
+        "sub": "business users open it here",
+        "step": "16"
+       },
+       {
+        "id": "genie",
+        "col": 1,
+        "row": 2,
+        "label": "Genie space",
+        "sub": "plain-English questions",
+        "step": "15"
+       },
+       {
+        "id": "dash",
+        "col": 2,
+        "row": 2,
+        "label": "AI/BI dashboard",
+        "sub": "4 visuals, published",
+        "step": "16"
+       }
+      ],
+      "edges": [
+       {
+        "from": "core",
+        "to": "adf"
+       },
+       {
+        "from": "adf",
+        "to": "stg"
+       },
+       {
+        "from": "stg",
+        "to": "br",
+        "label": "Auto Loader"
+       },
+       {
+        "from": "br",
+        "to": "sv"
+       },
+       {
+        "from": "sv",
+        "to": "gd"
+       },
+       {
+        "from": "sv",
+        "to": "genie"
+       },
+       {
+        "from": "gd",
+        "to": "dash"
+       },
+       {
+        "from": "genie",
+        "to": "one"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "modeling",
+   "title": "Data modeling and grain",
+   "title_ar": "نمذجة البيانات ومستوى التفصيل",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Kimball dimensional model. Business process: installment delinquency and cure. Grain: one row per installment delinquency event, from due date to cure date."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Table",
+      "Key",
+      "Notes"
+     ],
+     "rows": [
+      [
+       "dim_customer",
+       "customer_id",
+       "segment, nationality type, city; national ID / Iqama masked in silver"
+      ],
+      [
+       "dim_branch",
+       "branch_id",
+       "branch name, city, region, staff count"
+      ],
+      [
+       "dim_product",
+       "product_code",
+       "product type and Shariah structure"
+      ],
+      [
+       "fact_repayment",
+       "event_id",
+       "due_date, cure_date (empty while open), days_past_due, installment and outstanding amounts in SAR; rm_id as a degenerate dimension"
+      ],
+      [
+       "gold.fact_redelinquency_event",
+       "event_id",
+       "adds prev_cure_date, days_since_last_cure and redelinquency_30d_flag"
+      ],
+      [
+       "gold.agg_redelinquency_branch_product",
+       "branch × product",
+       "KPI table for the dashboard"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "The design maps a reference medallion model one-to-one to banking, which kept the structure proven while the business logic changed."
+    }
+   ]
+  },
+  {
+   "key": "decisions",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Decision",
+      "Why",
+      "Trade-off"
+     ],
+     "rows": [
+      [
+       "Flag with a window over customer + product, ordered by due date",
+       "lag(cure_date) gives the previous cure on the same product, so the 0–30 day test is one expression",
+       "Needs a batch read of the full history in gold"
+      ],
+      [
+       "Mask identifiers in silver (last 4 digits, initials)",
+       "Analysts do not need names or ID numbers to measure re-delinquency; this is a privacy control",
+       "Production would also use Unity Catalog column masks and a salted hash in a secret scope"
+      ],
+      [
+       "Auto Loader with availableNow triggers",
+       "Incremental file discovery with checkpoints, run as a batch job",
+       "Streaming semantics add checkpoint paths to manage"
+      ],
+      [
+       "MERGE into silver inside foreachBatch, after de-duplicating each batch",
+       "Silver stays current and re-runs are idempotent",
+       "More code than overwrite"
+      ],
+      [
+       "Declare the job in an Asset Bundle with relative notebook paths",
+       "The same definition deploys to dev and prod from Git",
+       "Both targets currently write to the same banking catalog"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "key": "security",
+   "blocks": [
+    {
+     "type": "ul",
+     "items": [
+      "Unity Catalog metastore with an access connector, an external location and a storage credential; catalog banking with bronze, silver and gold schemas.",
+      "Identifier masking in silver as a privacy control.",
+      "Business users get read access through a collections-analysts group and use Databricks One, Genie and the published dashboard rather than the raw tables.",
+      "CI uses repository secrets DATABRICKS_HOST and DATABRICKS_TOKEN; a service principal is recommended for production."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "incremental",
+   "blocks": [
+    {
+     "type": "ul",
+     "items": [
+      "Bronze: Auto Loader (cloudFiles) with schema hints, a schema location, maxFilesPerTrigger = 1 and an availableNow trigger; each row records its source file and ingestion time.",
+      "Silver: reads bronze as a stream and MERGEs each micro-batch on the business key after dropDuplicates, so only new or changed rows are applied.",
+      "Gold: rebuilt from silver each run, because the window function needs full history."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "orchestration",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "One Lakeflow Job (banking_end_to_end_job) runs nine notebook tasks on serverless compute, with one concurrent run and queueing enabled. Dependencies are explicit:"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Four bronze ingestions run in parallel.",
+      "Each silver dimension waits for its own bronze table.",
+      "The silver fact waits for all three dimensions and the bronze repayments.",
+      "Gold waits for the silver fact."
+     ]
+    },
+    {
+     "type": "diagram",
+     "spec": {
+      "title": "banking_end_to_end_job: task dependencies",
+      "cols": 4,
+      "colW": 190,
+      "nodes": [
+       {
+        "id": "b1",
+        "col": 0,
+        "row": 0,
+        "label": "bronze_customers",
+        "tone": "bronze"
+       },
+       {
+        "id": "b2",
+        "col": 0,
+        "row": 1,
+        "label": "bronze_branches",
+        "tone": "bronze"
+       },
+       {
+        "id": "b3",
+        "col": 0,
+        "row": 2,
+        "label": "bronze_products",
+        "tone": "bronze"
+       },
+       {
+        "id": "b4",
+        "col": 0,
+        "row": 3,
+        "label": "bronze_repayments",
+        "tone": "bronze"
+       },
+       {
+        "id": "s1",
+        "col": 1,
+        "row": 0,
+        "label": "silver_dim_customer",
+        "tone": "silver"
+       },
+       {
+        "id": "s2",
+        "col": 1,
+        "row": 1,
+        "label": "silver_dim_branch",
+        "tone": "silver"
+       },
+       {
+        "id": "s3",
+        "col": 1,
+        "row": 2,
+        "label": "silver_dim_product",
+        "tone": "silver"
+       },
+       {
+        "id": "s4",
+        "col": 2,
+        "row": 1,
+        "label": "silver_fact_repayment",
+        "tone": "silver"
+       },
+       {
+        "id": "g1",
+        "col": 3,
+        "row": 1,
+        "label": "gold_redelinquency",
+        "tone": "gold",
+        "main": true
+       }
+      ],
+      "edges": [
+       {
+        "from": "b1",
+        "to": "s1"
+       },
+       {
+        "from": "b2",
+        "to": "s2"
+       },
+       {
+        "from": "b3",
+        "to": "s3"
+       },
+       {
+        "from": "b4",
+        "to": "s4"
+       },
+       {
+        "from": "s1",
+        "to": "s4"
+       },
+       {
+        "from": "s2",
+        "to": "s4"
+       },
+       {
+        "from": "s3",
+        "to": "s4"
+       },
+       {
+        "from": "s4",
+        "to": "g1"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "testing",
+   "blocks": [
+    {
+     "type": "ul",
+     "items": [
+      "The 30-day flag is tested on the signed-off worked example before totals are trusted.",
+      "A connectivity test notebook checks storage access before any pipeline runs.",
+      "Five Genie sample questions are stored with their expected answers, which is how the space is tested.",
+      "The dashboard counter is checked as a member of collections-analysts: 26.67% (8 of 30)."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "cicd",
+   "blocks": [
+    {
+     "type": "ul",
+     "items": [
+      "Work starts on feature/initial-pipeline in a Databricks Git folder; changes flow feature → dev → main.",
+      "databricks.yml declares dev (development mode, default) and prod (production mode) targets; resources/job.yml holds the job.",
+      "GitHub Actions: deploy-dev.yml runs on pushes to dev and deploy-prod.yml on pushes to main; each validates the bundle, then deploys it to its target."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "results",
+   "blocks": [
+    {
+     "type": "metrics"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Month",
+      "Events",
+      "Re-delinquent"
+     ],
+     "rows": [
+      [
+       "2026-06",
+       "6",
+       "0"
+      ],
+      [
+       "2026-07",
+       "8",
+       "3"
+      ],
+      [
+       "2026-08",
+       "7",
+       "3"
+      ],
+      [
+       "2026-09",
+       "7",
+       "2"
+      ],
+      [
+       "2026-10",
+       "2",
+       "0"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "The highest branch rate is BR004 Jeddah Tahlia: 2 of 3 events (66.67%), a very small base. Credit cards account for 4 of the 8 repeats."
+    },
+    {
+     "type": "callout",
+     "kind": "limit",
+     "title": "How it's measured, and its limits",
+     "text": "A missed installment is flagged when its due date is 0–30 days after the previous cure for the same customer and product; the rate is flagged events ÷ all 30 events. Cures in the last 30 days before the snapshot have not had a full 30-day follow-up, so they cannot show a repeat yet. A production report would count only cures with at least 30 days of follow-up in the denominator."
+    }
+   ]
+  },
+  {
+   "key": "future",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Proposed next steps, not yet built:"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Exclude cures without a full 30-day follow-up from the denominator.",
+      "Parameterise the catalog per bundle target so dev and prod are isolated.",
+      "Replace stored masking with Unity Catalog column masks, and the PAT with a service principal."
+     ]
+    }
+   ]
+  }
+ ]
+}

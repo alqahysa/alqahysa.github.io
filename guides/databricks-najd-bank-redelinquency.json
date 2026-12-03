@@ -3,14 +3,14 @@
  "project_id": "databricks-najd-bank-redelinquency",
  "title": "Najd National Bank: 30-Day Re-Delinquency on Azure Databricks",
  "title_ar": "بنك نجد الوطني: تكرار التعثّر خلال 30 يومًا على Azure Databricks",
- "subtitle": "Build a governed medallion lakehouse that flags customers who miss an installment again within 30 days, with PDPL masking, CI/CD and Genie on top.",
- "subtitle_ar": "ابنِ منصة Lakehouse محكومة بمعمارية Medallion ترصد العملاء الذين يتعثّرون مجددًا خلال 30 يومًا، مع إخفاء البيانات وفق نظام حماية البيانات الشخصية وCI/CD وGenie.",
+ "subtitle": "Build a governed medallion lakehouse that flags customers who miss an installment again within 30 days, with identifier masking as a privacy control, CI/CD and Genie on top.",
+ "subtitle_ar": "ابنِ منصة Lakehouse محكومة بمعمارية Medallion ترصد العملاء الذين يتعثّرون مجددًا خلال 30 يومًا، مع إخفاء المعرّفات كضابط للخصوصية وCI/CD وGenie.",
  "platform": "Azure Databricks",
  "repo_url": "https://github.com/alqahysa/azure-databricks-najd-bank-redelinquency",
  "outcomes": [
   "Unity Catalog with bronze / silver / gold schemas",
   "Auto Loader ingestion + streaming MERGE",
-  "PDPL-compliant masking in silver",
+  "Identifier masking in silver (privacy control)",
   "30-day re-delinquency flag and KPI table",
   "Asset Bundles + GitHub Actions CI/CD",
   "Genie space and AI/BI dashboard"
@@ -18,7 +18,7 @@
  "outcomes_ar": [
   "Unity Catalog بمخططات bronze / silver / gold",
   "استيعاب عبر Auto Loader مع MERGE بالبث",
-  "إخفاء البيانات في Silver وفق نظام حماية البيانات الشخصية",
+  "إخفاء المعرّفات في Silver (ضابط خصوصية)",
   "علامة تكرار التعثّر خلال 30 يومًا وجدول المؤشرات",
   "CI/CD عبر Asset Bundles وGitHub Actions",
   "مساحة Genie ولوحة AI/BI"
@@ -85,7 +85,7 @@
     "col": 1,
     "row": 1,
     "label": "Silver",
-    "sub": "dedupe, PDPL masking, MERGE",
+    "sub": "dedupe, ID masking, MERGE",
     "step": "10",
     "tone": "silver"
    },
@@ -916,7 +916,7 @@
         "col": 1,
         "row": 1,
         "label": "Silver",
-        "sub": "dedupe, PDPL masking, MERGE",
+        "sub": "dedupe, ID masking, MERGE",
         "step": "10",
         "tone": "silver"
        },
@@ -8379,7 +8379,7 @@
      "icon": "shield",
      "tag": "Regulated",
      "title": "Built for a bank",
-     "text": "Data residency, Unity Catalog governance and PDPL masking are part of the build, not an afterthought."
+     "text": "Data residency, Unity Catalog governance and identifier masking are part of the build, not an afterthought."
     }
    ]
   },
@@ -8400,7 +8400,7 @@
     {
      "tone": "silver",
      "name": "Silver",
-     "text": "De-duplicated, PDPL-masked data MERGEd into three dimensions and one wide repayment fact."
+     "text": "De-duplicated data with masked identifiers, MERGEd into three dimensions and one wide repayment fact."
     },
     {
      "tone": "gold",

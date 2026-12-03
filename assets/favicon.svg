@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#5a3dd0"/><g transform="translate(4 6) scale(.875)"><path d="M14 18 10 4l12 9z M50 18l4-14-12 9z" fill="#17141f"/><ellipse cx="32" cy="42" rx="19" ry="19" fill="#17141f"/><circle cx="32" cy="27" r="19" fill="#17141f"/><circle cx="24" cy="26" r="7" fill="#f5b83d"/><circle cx="40" cy="26" r="7" fill="#f5b83d"/><circle cx="24.6" cy="26.4" r="3.5" fill="#0d0b12"/><circle cx="40.6" cy="26.4" r="3.5" fill="#0d0b12"/><path d="M32 31l-3 3.2 3 3.2 3-3.2z" fill="#f08a3c"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#482330"/>
+  <defs><mask id="e" maskUnits="userSpaceOnUse"><rect width="64" height="64" fill="#fff"/>
+    <circle cx="24.5" cy="25" r="5.4" fill="#000"/><circle cx="39.5" cy="25" r="5.4" fill="#000"/></mask></defs>
+  <polygon points="12,9 22,17 32,15.5 42,17 52,9 53,32 32,42 11,32" fill="#FAF8F5" mask="url(#e)"/>
+  <circle cx="24.5" cy="25" r="2.4" fill="#B58150"/><circle cx="39.5" cy="25" r="2.4" fill="#B58150"/>
+  <polygon points="11,36 32,46 53,36 52,43 32,53 12,43" fill="#A65D6A"/>
+  <polygon points="19,48 32,55 45,48 39,54 32,58 25,54" fill="#B58150"/>
+</svg>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Style guide · Desert Rose · Sarah A. AlQahtani</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="diagram.css">
+  <script>
+    (function () { var t = null; try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t); })();
+  </script>
+  <style>
+    .sg h2 { font-size: var(--fs-xl); margin-block: 0 var(--sp-2); }
+    .sg-grid { display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); }
+    .sg-tile { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: var(--sp-4); }
+    .sg-tile img { height: 5.5rem; width: auto; margin: 0 auto var(--sp-3); }
+    .sg-tile.dark { background: #1C1719; color: #F1EBE6; border-color: #3A3135; }
+    .sg-tile p { margin: 0; font-size: var(--fs-sm); }
+    .sg-tile code { font-size: var(--fs-xs); color: var(--muted); }
+    .sw { height: 4rem; border-radius: var(--radius-sm); border: 1px solid var(--border); margin-block-end: var(--sp-2); }
+    .sg-type > * { margin-block: 0 var(--sp-3); }
+    .sg-row { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+    .sg-note { font-size: var(--fs-sm); color: var(--muted); max-width: 46rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><img src="assets/brand/owl-mark.svg" alt="" class="brand-owl"><span class="brand-name">Desert Rose · style guide</span></a>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="sg">
+    <section class="section"><div class="container">
+      <p class="label">01 · Identity</p>
+      <h2>Owl system</h2>
+      <p class="sg-note">A geometric owl built from three stacked chevrons (data layers) under an angular head; the eyes are two nodes. Use the full emblem once per page at most (hero, OG image); the mark everywhere else. On the site the owl is drawn inline so its colours follow the theme tokens <code>--owl-head</code>, <code>--owl-a/b/c</code>.</p>
+      <div class="sg-grid">
+        <div class="sg-tile"><img src="assets/brand/owl-emblem.svg" alt="Primary emblem"><p>Primary emblem</p><code>assets/brand/owl-emblem.svg</code></div>
+        <div class="sg-tile"><img src="assets/brand/owl-mark.svg" alt="Navigation mark"><p>Navigation mark</p><code>owl-mark.svg</code></div>
+        <div class="sg-tile"><img src="assets/brand/owl-emblem-mono.svg" alt="Monochrome emblem"><p>Monochrome</p><code>owl-emblem-mono.svg · currentColor</code></div>
+        <div class="sg-tile"><img src="assets/brand/favicon.svg" alt="Favicon"><p>Favicon</p><code>favicon.svg</code></div>
+        <div class="sg-tile"><img src="assets/brand/owl-abstract.svg" alt="Abstract mark"><p>Abstract mark</p><code>owl-abstract.svg</code></div>
+        <div class="sg-tile dark"><svg viewBox="0 0 64 64" style="height:5.5rem;display:block;margin:0 auto .75rem;--owl-head:#B86E7B;--owl-a:#E3C5CB;--owl-c:#D3A06E"><use href="#m"/></svg><p>Mark on dark</p><code style="color:#B2A9A4">dark-mode tokens</code></div>
+      </div>
+    </div></section>
+
+    <section class="section section-alt"><div class="container">
+      <p class="label">02 · Colour</p>
+      <h2>Palette and tokens</h2>
+      <p class="sg-note">Desert Rose (#A65D6A) passes AA for normal text on ivory only (4.51:1), so text uses <code>--rose-text</code> #8E4A57 (6.06:1). Copper (#B58150) is decorative (3.18:1); copper text uses <code>--copper-text</code> #8A5A2E (5.53:1). Muted text on sandstone uses #5F5A57.</p>
+      <div class="sg-grid">
+        <div><div class="sw" style="background:#482330"></div><p><strong>Deep Burgundy</strong><br><code>#482330 · --c-burgundy · primary actions</code></p></div>
+        <div><div class="sw" style="background:#A65D6A"></div><p><strong>Desert Rose</strong><br><code>#A65D6A · accents, focus</code></p></div>
+        <div><div class="sw" style="background:#B58150"></div><p><strong>Burnished Copper</strong><br><code>#B58150 · connectors, data</code></p></div>
+        <div><div class="sw" style="background:#FAF8F5"></div><p><strong>Warm Ivory</strong><br><code>#FAF8F5 · background</code></p></div>
+        <div><div class="sw" style="background:#EDE7E0"></div><p><strong>Sandstone</strong><br><code>#EDE7E0 · alt sections</code></p></div>
+        <div><div class="sw" style="background:#252328"></div><p><strong>Graphite</strong><br><code>#252328 · text</code></p></div>
+        <div><div class="sw" style="background:#706B68"></div><p><strong>Muted Stone</strong><br><code>#706B68 · secondary text</code></p></div>
+        <div><div class="sw" style="background:linear-gradient(90deg,var(--tier-bronze) 33%,var(--tier-silver) 33% 66%,var(--tier-gold) 66%)"></div><p><strong>Tiers</strong><br><code>--tier-bronze / silver / gold</code></p></div>
+      </div>
+    </div></section>
+
+    <section class="section"><div class="container sg-type">
+      <p class="label">03 · Type</p>
+      <h2>Libre Baskerville for headings</h2>
+      <h3>Section heading, h3</h3>
+      <p>Inter for body text: readable at small sizes, neutral, with tabular figures where needed. Arabic uses IBM Plex Sans Arabic.</p>
+      <p class="label">IBM Plex Mono · labels, metrics, code</p>
+      <p dir="rtl" lang="ar" style="font-family:var(--font-ar)">أصمّم منصات بيانات موثوقة وقابلة للتتبّع.</p>
+    </div></section>
+
+    <section class="section section-alt"><div class="container">
+      <p class="label">04 · Components</p>
+      <h2>Buttons, badges, metrics</h2>
+      <div class="sg-row" style="margin-block:1rem 1.5rem">
+        <a class="btn btn-primary" href="#">Primary action</a><a class="btn" href="#">Secondary</a><a class="btn-quiet" href="#">Quiet link</a>
+        <span class="badge badge-cat">Data Engineering</span><span class="badge">Portfolio project</span><span class="badge badge-fictional">Fictional client · synthetic data</span>
+      </div>
+      <dl class="metrics" style="max-width:36rem">
+        <div class="metric"><dt class="metric-label">events re-delinquent within 30 days</dt><dd class="metric-value">8 / 30</dd></div>
+        <div class="metric"><dt class="metric-label">data-quality checks per run</dt><dd class="metric-value">12</dd></div>
+        <div class="metric"><dt class="metric-label">full gold rebuild</dt><dd class="metric-value">&lt; 1 min</dd></div>
+      </dl>
+      <p class="sg-note" style="margin-top:1rem">Metrics always show their base (8 / 30, not just 26.67%) and describe sample data when the data is synthetic.</p>
+    </div></section>
+
+    <section class="section"><div class="container">
+      <p class="label">05 · Diagrams</p>
+      <h2>Architecture diagram system</h2>
+      <p class="sg-note">One language everywhere: 1.2px copper connectors with small arrowheads, 6px-radius nodes, mono labels, a thin tier strip for bronze/silver/gold, dashed rose boundaries for governance scopes, dashed nodes for simulated sources. Cards use the compact horizontal form (projects.json → <code>architecture</code>); case studies and guides use the grid form (<code>diagram.js</code>).</p>
+      <div id="sg-diagram"></div>
+    </div></section>
+  </main>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><mask id="me" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><circle cx="23.5" cy="25" r="6.2" fill="#000"/><circle cx="40.5" cy="25" r="6.2" fill="#000"/></mask></defs>
+    <symbol id="m" viewBox="0 0 64 64"><polygon points="9,6 21,15 32,13 43,15 55,6 56,32 32,44 8,32" style="fill:var(--owl-head)" mask="url(#me)"/><circle cx="23.5" cy="25" r="2.8" style="fill:var(--owl-c)"/><circle cx="40.5" cy="25" r="2.8" style="fill:var(--owl-c)"/><polygon points="8,36 32,48 56,36 55,45 32,57 9,45" style="fill:var(--owl-a)"/><polygon points="16,51 32,59 48,51 40,58 32,63 24,58" style="fill:var(--owl-c)"/></symbol></svg>
+  <script src="diagram.js"></script>
+  <script>
+    document.getElementById('theme-toggle').addEventListener('click', function () {
+      var r = document.documentElement, n = r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      r.setAttribute('data-theme', n); try { localStorage.setItem('theme', n); } catch (e) {}
+    });
+    document.getElementById('sg-diagram').appendChild(window.Diagram.flow({
+      title: 'Reference pattern', cols: 4, colW: 170,
+      groups: [{ label: 'Governed scope', nodes: ['b', 's', 'g'], main: true }],
+      nodes: [
+        { id: 'src', col: 0, row: 0, label: 'Source', sub: 'files · API' },
+        { id: 'b', col: 1, row: 0, label: 'Bronze', sub: 'raw', tone: 'bronze' },
+        { id: 's', col: 2, row: 0, label: 'Silver', sub: 'validated', tone: 'silver' },
+        { id: 'g', col: 3, row: 0, label: 'Gold', sub: 'modelled', tone: 'gold', main: true },
+        { id: 'dq', col: 2, row: 1, label: 'Quality checks', sub: 'fail the run', alert: true },
+        { id: 'bi', col: 3, row: 1, label: 'Serving', sub: 'BI · AI' }
+      ],
+      edges: [{ from: 'src', to: 'b' }, { from: 'b', to: 's' }, { from: 's', to: 'g' }, { from: 's', to: 'dq', kind: 'fail', label: 'checks' }, { from: 'g', to: 'bi' }]
+    }, {}));
+  </script>
+</body>
+</html>

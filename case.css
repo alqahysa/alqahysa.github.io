@@ -1,0 +1,57 @@
+/* Case-study template. Depends on tokens.css, styles.css, diagram.css. */
+.cs-loading, .cs-notice { padding-block: var(--sp-8); }
+.cs-notice-title { font-size: var(--fs-lg); margin: 0; }
+.cs-hero { padding-block: clamp(2rem, 5vw, 3.5rem) clamp(1.75rem, 4vw, 2.75rem); border-block-end: 1px solid var(--border); background: var(--surface); }
+.cs-back { display: inline-flex; align-items: center; gap: .4rem; margin-block-end: var(--sp-5); font-size: var(--fs-sm); font-weight: 600; color: var(--muted); text-decoration: none; }
+.cs-back:hover { color: var(--ink); }
+.cs-title { font-size: var(--fs-2xl); max-width: 22em; margin: var(--sp-2) 0 var(--sp-3); }
+.cs-objective { font-family: var(--font-serif); font-size: var(--fs-md); line-height: 1.55; max-width: 44rem; color: var(--ink); }
+:root[lang="ar"] .cs-objective { line-height: 1.85; }
+.cs-facts {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 0; margin: var(--sp-5) 0;
+  border-block: 1px solid var(--border);
+}
+.cs-facts > div { padding: var(--sp-3) var(--sp-4) var(--sp-3) 0; }
+.cs-facts dt { font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); }
+:root[lang="ar"] .cs-facts dt { font-family: var(--font-ar); text-transform: none; letter-spacing: 0; }
+.cs-facts dd { margin: .2rem 0 0; font-size: var(--fs-sm); font-weight: 500; }
+
+.cs-layout { display: grid; gap: var(--sp-6); padding-block: var(--sp-7) var(--sp-8); }
+@media (min-width: 1000px) { .cs-layout { grid-template-columns: 13rem minmax(0, 1fr); gap: var(--sp-7); } }
+.cs-toc { align-self: start; }
+@media (min-width: 1000px) { .cs-toc { position: sticky; inset-block-start: 5rem; } }
+@media (max-width: 999px) { .cs-toc { display: none; } }
+.cs-toc-list { list-style: none; display: grid; gap: .1rem; border-inline-start: 1px solid var(--border); }
+.cs-toc-list a {
+  display: block; padding: .3rem .8rem; margin-inline-start: -1px; border-inline-start: 1px solid transparent;
+  font-size: var(--fs-sm); color: var(--muted); text-decoration: none;
+}
+.cs-toc-list a:hover { color: var(--ink); }
+.cs-toc-list a[aria-current="true"] { color: var(--ink); border-inline-start-color: var(--rose); }
+.cs-updated { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--muted); margin-block-end: var(--sp-4); }
+.cs-lang { margin-block-end: var(--sp-4); }
+.cs-article { max-width: 50rem; }
+.cs-section { padding-block: var(--sp-5) var(--sp-6); border-block-start: 1px solid var(--border); }
+.cs-section:first-child { border-block-start: 0; padding-block-start: 0; }
+.cs-section h2 { display: flex; align-items: baseline; gap: .8rem; font-size: var(--fs-lg); margin-block-end: var(--sp-4); }
+.cs-num { font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: 500; color: var(--copper-text); }
+.cs-section > p { max-width: 42rem; }
+.cs-list { display: grid; gap: .45rem; padding-inline-start: 1.25rem; margin-block-end: 1em; }
+.cs-list li::marker { color: var(--rose); }
+ol.cs-list li::marker { font-family: var(--font-mono); font-size: .85em; color: var(--copper-text); }
+.cs-scroll { overflow-x: auto; margin-block: var(--sp-3) var(--sp-4); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.cs-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.cs-table th, .cs-table td { padding: .65rem .8rem; text-align: start; vertical-align: top; border-block-end: 1px solid var(--border); }
+.cs-table tbody tr:last-child > * { border-block-end: 0; }
+.cs-table thead th { font-family: var(--font-mono); font-weight: 500; font-size: var(--fs-xs); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); background: var(--surface-2); }
+:root[lang="ar"] .cs-table thead th { font-family: var(--font-ar); text-transform: none; letter-spacing: 0; }
+.cs-table tbody th { font-weight: 600; color: var(--ink); min-width: 10rem; }
+.cs-metrics { margin-block: var(--sp-4); }
+.cs-callout { margin-block: var(--sp-4); padding: var(--sp-4); border: 1px solid var(--border); border-inline-start: 3px solid var(--copper); border-radius: var(--radius-sm); background: var(--surface); }
+.cs-callout.limit { border-inline-start-color: var(--rose); }
+.cs-callout p { margin: 0; font-size: var(--fs-sm); }
+.cs-callout .cs-callout-title { font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); margin-block-end: .35rem; }
+:root[lang="ar"] .cs-callout .cs-callout-title { font-family: var(--font-ar); text-transform: none; letter-spacing: 0; }
+.tech.plain { padding: .25rem .6rem; font-family: var(--font-mono); }
+@media print { .cs-toc, .cs-back { display: none !important; } .cs-layout { display: block; } }
+.cs-layout > * { min-width: 0; }

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="t">
+  <title id="t">Owl mark</title>
+  <defs><mask id="e" maskUnits="userSpaceOnUse"><rect width="64" height="64" fill="#fff"/>
+    <circle cx="23.5" cy="25" r="6.2" fill="#000"/><circle cx="40.5" cy="25" r="6.2" fill="#000"/></mask></defs>
+  <polygon points="9,6 21,15 32,13 43,15 55,6 56,32 32,44 8,32" fill="currentColor" mask="url(#e)"/>
+  <circle cx="23.5" cy="25" r="2.8" fill="currentColor"/><circle cx="40.5" cy="25" r="2.8" fill="currentColor"/>
+  <polygon points="8,36 32,48 56,36 55,45 32,57 9,45" fill="currentColor"/>
+  <polygon points="16,51 32,59 48,51 40,58 32,63 24,58" fill="currentColor"/>
+</svg>

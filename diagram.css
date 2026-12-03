@@ -1,0 +1,39 @@
+/* ==========================================================================
+   Diagram system: one visual language for every architecture drawing.
+   Thin connectors, structured nodes, mono labels, burgundy + copper,
+   bronze / silver / gold tiers kept muted. Depends on tokens.css.
+   ========================================================================== */
+.dg { margin: 1.5rem 0; padding: 1.1rem 1.1rem .9rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.dg figcaption {
+  margin-block-end: .3rem; font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: 500;
+  letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted);
+}
+:root[lang="ar"] .dg figcaption { font-family: var(--font-ar); text-transform: none; font-size: var(--fs-sm); letter-spacing: 0; }
+.dg .dg-note { color: var(--muted); font-size: var(--fs-sm); margin: 0 0 .6rem; }
+.dg-scroll { overflow-x: auto; padding-block: .4rem; background-image: radial-gradient(var(--border) 1px, transparent 1px); background-size: 16px 16px; border-radius: var(--radius-sm); }
+.dg-scroll svg { display: block; width: 100%; height: auto; margin-inline: auto; }
+.dg-hint { font-size: var(--fs-xs); color: var(--muted); margin: .5rem 0 0; }
+.dg svg text { font-family: var(--font-mono); }
+.dg-node rect.box, .dg-node polygon { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1.2; }
+.dg-node.main rect.box { stroke: var(--rose); stroke-width: 1.6; }
+.dg-node.alert rect.box { stroke: var(--rose); stroke-dasharray: 4 3; }
+.dg-node .label { fill: var(--ink); font-size: 13px; font-weight: 500; }
+.dg-node .sub { fill: var(--muted); font-size: 11px; }
+.dg-node .strip.bronze { fill: var(--tier-bronze); } .dg-node .strip.silver { fill: var(--tier-silver); } .dg-node .strip.gold { fill: var(--tier-gold); }
+.dg-node .pill rect { fill: var(--copper-soft); stroke: var(--copper); stroke-width: .8; }
+.dg-node .pill text { fill: var(--copper-text); font-size: 10.5px; font-weight: 500; }
+.dg-node.link { cursor: pointer; }
+.dg-node.link:hover rect.box, .dg-node.link:focus-visible rect.box { stroke: var(--copper); stroke-width: 1.8; }
+.dg-node.link:focus { outline: none; }
+.dg-group rect { fill: color-mix(in srgb, var(--bg-alt) 55%, transparent); stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 2 3; }
+.dg-group.main rect { stroke: var(--rose); stroke-dasharray: 5 3; fill: transparent; }
+.dg-group.dashed rect { stroke-dasharray: 6 4; fill: transparent; }
+.dg-group text { fill: var(--muted); font-size: 11px; font-weight: 500; }
+.dg-group.main text { fill: var(--rose-text); }
+.dg-edge { fill: none; stroke: var(--copper); stroke-width: 1.2; }
+.dg-edge.ok { stroke: var(--ink); }
+.dg-edge.fail { stroke: var(--rose); stroke-dasharray: 4 3; }
+.dg-edge.line { stroke: var(--border-strong); }
+.dg-arrow { fill: var(--copper); } .dg-arrow.ok { fill: var(--ink); } .dg-arrow.fail { fill: var(--rose); }
+.dg-elabel { fill: var(--muted); font-size: 11px; font-weight: 500; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+.dg-elabel.fail { fill: var(--rose-text); } .dg-elabel.ok { fill: var(--ink); }

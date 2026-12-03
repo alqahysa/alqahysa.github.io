@@ -1,6 +1,6 @@
 /* ==========================================================================
    Step-by-step guide page. Opens guides/<id>.json from guide.html?p=<id>.
-   Renders: hero + owl progress ring, interactive architecture map,
+   Renders: hero + progress ring, interactive architecture map,
    steps with tips/code/tables/diagrams, step list with scroll-spy,
    "mark as done" progress saved in this browser.
    All guide text is inserted with textContent (never as HTML).
@@ -13,8 +13,8 @@
     en: {
       'name': 'Sarah A. AlQahtani', 'skip': 'Skip to main content', 'nav.label': 'Guide', 'nav.back': '← All projects',
       'footer.portfolio': 'Portfolio',
-      'footer.built': 'Built with plain HTML, CSS, JavaScript and one night owl. Hosted on GitHub Pages.',
-      'theme.toDark': 'Switch to night mode', 'theme.toLight': 'Switch to day mode',
+      'footer.built': 'Plain HTML, CSS and JavaScript on GitHub Pages.',
+      'theme.toDark': 'Switch to dark mode', 'theme.toLight': 'Switch to light mode',
       'lang.switchLabel': 'عرض الصفحة بالعربية', 'lang.switchText': 'عربي', 'lang.switchLang': 'ar',
       'g.loading': 'Loading the guide…',
       'g.eyebrow': 'Step-by-step guide',
@@ -26,13 +26,13 @@
       'g.build': "What you'll build", 'g.mapHint': 'Tip: click a box with a gold step tag to jump to that step.',
       'g.scrollHint': 'Scroll sideways to see the whole diagram.',
       'g.stepsTitle': 'Steps', 'g.expand': 'Expand all', 'g.collapse': 'Collapse all',
-      'g.step': 'Step {n}', 'g.tip': 'Owl tip:', 'g.done': 'Mark step as done', 'g.isDone': 'Done',
+      'g.step': 'Step {n}', 'g.tip': 'Tip:', 'g.done': 'Mark step as done', 'g.isDone': 'Done',
       'g.prev': 'Previous', 'g.next': 'Next step', 'g.toggle': 'Show or hide this step',
       'g.copy': 'Copy', 'g.copied': 'Copied!', 'g.copyFail': 'Select and copy', 'g.lines': '{n} lines',
       'g.more': 'Show all {n} lines', 'g.less': 'Show less', 'g.code': 'code',
       'g.goStep': 'Go to step {n}', 'g.play': 'Play the run', 'g.pause': 'Pause', 'g.stage': 'Stage {n}',
       'g.langNote': '',
-      'g.finish': 'You reached the end of the guide.', 'g.finishSub': 'Mark the steps you have finished to fill the owl\'s progress ring.',
+      'g.finish': 'You reached the end of the guide.', 'g.finishSub': 'Mark the steps you have finished to fill the progress ring.',
       'g.notFound': 'Hoo… this guide could not be found.',
       'g.notFoundBody': 'The link may be wrong, or the guide file is missing. You can find all projects on the portfolio.',
       'g.toPortfolio': 'Back to the portfolio',
@@ -50,8 +50,8 @@
     ar: {
       'name': 'سارة أ. القحطاني', 'skip': 'انتقل إلى المحتوى الرئيسي', 'nav.label': 'الدليل', 'nav.back': 'كل المشاريع →',
       'footer.portfolio': 'معرض الأعمال',
-      'footer.built': 'صُمّم باستخدام HTML وCSS وJavaScript وبومة ساهرة، ومستضاف على GitHub Pages.',
-      'theme.toDark': 'التبديل إلى الوضع الليلي', 'theme.toLight': 'التبديل إلى الوضع النهاري',
+      'footer.built': 'HTML وCSS وJavaScript، مستضاف على GitHub Pages.',
+      'theme.toDark': 'التبديل إلى الوضع الداكن', 'theme.toLight': 'التبديل إلى الوضع الفاتح',
       'lang.switchLabel': 'View this page in English', 'lang.switchText': 'English', 'lang.switchLang': 'en',
       'g.loading': 'جارٍ تحميل الدليل…',
       'g.eyebrow': 'دليل خطوة بخطوة',
@@ -63,13 +63,13 @@
       'g.build': 'ما الذي ستبنيه', 'g.mapHint': 'اضغط على أي مربع يحمل وسم خطوة ذهبيًا للانتقال إليها.',
       'g.scrollHint': 'مرّر أفقيًا لرؤية المخطط كاملًا.',
       'g.stepsTitle': 'الخطوات', 'g.expand': 'توسيع الكل', 'g.collapse': 'طيّ الكل',
-      'g.step': 'الخطوة {n}', 'g.tip': 'نصيحة البومة:', 'g.done': 'تمييز الخطوة كمنجزة', 'g.isDone': 'منجزة',
+      'g.step': 'الخطوة {n}', 'g.tip': 'نصيحة:', 'g.done': 'تمييز الخطوة كمنجزة', 'g.isDone': 'منجزة',
       'g.prev': 'السابقة', 'g.next': 'الخطوة التالية', 'g.toggle': 'إظهار هذه الخطوة أو إخفاؤها',
       'g.copy': 'نسخ', 'g.copied': 'تم النسخ!', 'g.copyFail': 'حدّد النص وانسخه', 'g.lines': '{n} سطر',
       'g.more': 'عرض كل الأسطر ({n})', 'g.less': 'عرض أقل', 'g.code': 'كود',
       'g.goStep': 'انتقل إلى الخطوة {n}', 'g.play': 'شغّل التشغيلة', 'g.pause': 'إيقاف مؤقت', 'g.stage': 'المرحلة {n}',
       'g.langNote': 'تفاصيل الخطوات والكود مكتوبة بالإنجليزية كما تظهر في الأدوات نفسها.',
-      'g.finish': 'وصلت إلى نهاية الدليل.', 'g.finishSub': 'ميّز الخطوات التي أنجزتها ليمتلئ مؤشر تقدّم البومة.',
+      'g.finish': 'وصلت إلى نهاية الدليل.', 'g.finishSub': 'ميّز الخطوات التي أنجزتها ليمتلئ مؤشر التقدّم.',
       'g.notFound': 'هوو… لم نعثر على هذا الدليل.',
       'g.notFoundBody': 'ربما الرابط غير صحيح أو ملف الدليل غير موجود. تجد كل المشاريع في معرض الأعمال.',
       'g.toPortfolio': 'العودة إلى معرض الأعمال',
@@ -353,142 +353,13 @@
   function diagram(d) {
     if (!d) return null;
     if (d.type === 'datastory') return dataStory(d);
-    return flowDiagram(d);
-  }
-
-  /** Grid-based flow diagram: nodes sit in cols/rows, edges are routed orthogonally. */
-  function flowDiagram(d) {
-    var hasGroups = d.groups && d.groups.length;
-    var colW = d.colW || 240, gx = d.gx || 52, gy = d.gy || (hasGroups ? 76 : 58), rowH = 64, pad = 18;
-    var around = d.edges.some(function (e) { return e.route === 'around'; });
-    var top = hasGroups ? 40 : 16;
-    var rows = 0, cols = d.cols || 1;
-    var byId = {};
-    d.nodes.forEach(function (n) {
-      var span = n.span || 1;
-      var x = pad + n.col * (colW + gx), w = span * colW + (span - 1) * gx;
-      var y = top + n.row * (rowH + gy);
-      var dia = n.shape === 'diamond' ? 8 : 0;  // diamond tips stick out of the row box
-      byId[n.id] = { n: n, x: x, y: y - dia, w: w, h: rowH + 2 * dia, cx: x + w / 2, cy: y + rowH / 2, ry: y };
-      rows = Math.max(rows, n.row + 1); cols = Math.max(cols, n.col + span);
+    return window.Diagram.flow(d, {
+      stepExists: function (n) { return !!state.guide && state.guide.steps.some(function (st) { return st.id === 'step-' + n; }); },
+      stepLabel: function (n) { return t('g.step', { n: n }); },
+      goLabel: function (n) { return t('g.goStep', { n: n }); },
+      go: function (n) { goToStep('step-' + n); },
+      hint: t('g.mapHint')
     });
-    var W = pad * 2 + cols * colW + (cols - 1) * gx + (around ? 36 : 0);
-    var H = top + rows * (rowH + gy) - gy + 22;
-    var uid = 'dg' + Math.random().toString(36).slice(2, 8);
-    var svg = s('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': d.title, direction: 'ltr' });
-    svg.style.minWidth = Math.min(W, 620) + 'px';
-    svg.style.maxWidth = W + 'px';
-
-    var defs = s('defs');
-    ['', 'ok', 'fail'].forEach(function (k) {
-      defs.appendChild(s('marker', { id: uid + (k || 'def'), viewBox: '0 0 10 10', refX: '9', refY: '5', markerWidth: '7', markerHeight: '7', orient: 'auto-start-reverse' },
-        [s('path', { d: 'M0 0L10 5L0 10z', 'class': 'dg-arrow ' + k })]));
-    });
-    svg.appendChild(defs);
-
-    // groups (drawn first, behind everything)
-    (d.groups || []).forEach(function (g) {
-      var ms = g.nodes.map(function (id) { return byId[id]; }).filter(Boolean);
-      if (!ms.length) return;
-      var x1 = Math.min.apply(null, ms.map(function (m) { return m.x; })) - 12;
-      var y1 = Math.min.apply(null, ms.map(function (m) { return m.y; })) - 32;
-      var x2 = Math.max.apply(null, ms.map(function (m) { return m.x + m.w; })) + 12;
-      var y2 = Math.max.apply(null, ms.map(function (m) { return m.y + m.h; })) + 12;
-      svg.appendChild(s('g', { 'class': 'dg-group' + (g.main ? ' main' : '') + (g.dashed ? ' dashed' : '') }, [
-        s('rect', { x: x1, y: y1, width: x2 - x1, height: y2 - y1, rx: 14 }),
-        s('text', { x: x1 + 12, y: y1 + 20, text: g.label })
-      ]));
-    });
-
-    // edges
-    var labels = [];
-    d.edges.forEach(function (e) {
-      var a = byId[e.from], b = byId[e.to]; if (!a || !b) return;
-      var kind = e.kind || '', pts;
-      var overlapX = a.x < b.x + b.w && b.x < a.x + a.w;
-      if (kind === 'line') {
-        var down = b.y > a.y;
-        pts = [[a.cx, down ? a.y + a.h : a.y], [b.cx, down ? b.y : b.y + b.h]];
-      } else if (e.route === 'around') {
-        // leave on the right, travel down the outside margin, come back in on the right
-        var X = pad + cols * colW + (cols - 1) * gx + 22;
-        pts = [[a.x + a.w, a.cy], [X, a.cy], [X, b.cy], [b.x + b.w, b.cy]];
-      } else if (e.route === 'hv') {
-        var right = b.cx > a.cx;
-        pts = [[right ? a.x + a.w : a.x, a.cy], [b.cx, a.cy], [b.cx, b.y > a.y ? b.y : b.y + b.h]];
-      } else if (a.n.row === b.n.row) {
-        var toRight = b.x > a.x;
-        pts = [[toRight ? a.x + a.w : a.x, a.cy], [toRight ? b.x : b.x + b.w, b.cy]];
-      } else if (overlapX) {
-        var xx = a.w <= b.w ? a.cx : b.cx;
-        pts = b.y > a.y ? [[xx, a.y + a.h], [xx, b.y]] : [[xx, a.y], [xx, b.y + b.h]];
-      } else {
-        var below = b.y > a.y;
-        var y0 = below ? a.y + a.h : a.y, y3 = below ? b.y : b.y + b.h, off = hasGroups ? 26 : gy / 2, my = below ? y0 + off : y0 - off;
-        pts = [[a.cx, y0], [a.cx, my], [b.cx, my], [b.cx, y3]];
-      }
-      var dstr = pts.map(function (p, i) { return (i ? 'L' : 'M') + p[0] + ' ' + p[1]; }).join(' ');
-      var path = s('path', { d: dstr, 'class': 'dg-edge ' + kind });
-      if (kind !== 'line') path.setAttribute('marker-end', 'url(#' + uid + (kind === 'ok' || kind === 'fail' ? kind : 'def') + ')');
-      svg.appendChild(path);
-      if (e.label) {
-        // label on the longest segment
-        var best = 0, bi = 0;
-        for (var i = 0; i < pts.length - 1; i++) {
-          var len = Math.abs(pts[i + 1][0] - pts[i][0]) + Math.abs(pts[i + 1][1] - pts[i][1]);
-          if (len > best) { best = len; bi = i; }
-        }
-        var p1 = pts[bi], p2 = pts[bi + 1], vertical = p1[0] === p2[0];
-        var outside = e.route === 'around';
-        labels.push(s('text', {
-          'class': 'dg-elabel ' + kind,
-          x: vertical ? p1[0] + (outside ? -8 : 8) : (p1[0] + p2[0]) / 2, y: vertical ? Math.min(p1[1], p2[1]) + Math.min(24, Math.abs(p2[1] - p1[1]) / 2) + 4 : p1[1] - 8,
-          'text-anchor': vertical ? (outside ? 'end' : 'start') : 'middle', text: e.label
-        }));
-      }
-    });
-
-    // nodes
-    d.nodes.forEach(function (n) {
-      var m = byId[n.id];
-      var cls = 'dg-node' + (n.main ? ' main' : '') + (n.alert ? ' alert' : '') + (n.step != null ? ' link' : '');
-      var g = s('g', { 'class': cls });
-      if (n.shape === 'diamond') {
-        var dw = Math.min(m.w, 220) / 2;
-        g.appendChild(s('polygon', { points: [m.cx - dw, m.cy, m.cx, m.y, m.cx + dw, m.cy, m.cx, m.y + m.h].join(' ') }));
-        g.appendChild(s('text', { 'class': 'label', x: m.cx, y: m.cy + 5, 'text-anchor': 'middle', text: n.label }));
-      } else {
-        g.appendChild(s('rect', { 'class': 'box', x: m.x, y: m.y, width: m.w, height: m.h, rx: 12 }));
-        if (n.tone) g.appendChild(s('rect', { 'class': 'strip ' + n.tone, x: m.x, y: m.y + 10, width: 5, height: m.h - 20, rx: 2.5 }));
-        g.appendChild(s('text', { 'class': 'label', x: m.x + 16, y: n.sub ? m.y + 27 : m.cy + 5, text: n.label }));
-        if (n.sub) g.appendChild(s('text', { 'class': 'sub', x: m.x + 16, y: m.y + 46, text: n.sub }));
-      }
-      if (n.step != null && state.guide && state.guide.steps.some(function (st) { return st.id === 'step-' + n.step; })) {
-        var tag = t('g.step', { n: n.step });
-        var pw = tag.length * 6.4 + 14;
-        g.appendChild(s('g', { 'class': 'pill' }, [
-          s('rect', { x: m.x + m.w - pw - 8, y: m.y - 9, width: pw, height: 18, rx: 9 }),
-          s('text', { x: m.x + m.w - pw / 2 - 8, y: m.y + 4, 'text-anchor': 'middle', text: tag })
-        ]));
-        g.setAttribute('tabindex', '0'); g.setAttribute('role', 'link');
-        g.setAttribute('aria-label', n.label + ': ' + t('g.goStep', { n: n.step }));
-        var go = function () { goToStep('step-' + n.step); };
-        g.addEventListener('click', go);
-        g.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } });
-      }
-      svg.appendChild(g);
-    });
-    labels.forEach(function (l) { svg.appendChild(l); });
-
-    var fig = el('figure', { className: 'dg', dir: 'ltr' }, [
-      el('figcaption', { text: d.title }),
-      d.note ? el('p', { className: 'dg-note', text: d.note }) : null,
-      el('div', { className: 'dg-scroll', tabindex: '0' }, [svg])
-    ]);
-    var hasLinks = d.nodes.some(function (n) { return n.step != null; });
-    var hint = el('p', { className: 'dg-hint', dir: 'auto', text: hasLinks ? t('g.mapHint') : '' });
-    if (hasLinks) fig.appendChild(hint);
-    return fig;
   }
 
   /** "Play the run": an animated walk through example tables, stage by stage. */
@@ -587,7 +458,7 @@
     return el('section', { className: 'g-hero', 'aria-labelledby': 'g-title' }, [
       el('div', { className: 'container g-hero-inner' }, [
         el('div', null, [
-          el('a', { className: 'g-crumb', href: 'index.html#project-' + (g.project_id || g.id) }, [icon(ICON.back), t('g.crumb')]),
+          el('a', { className: 'g-crumb', href: 'case.html?p=' + encodeURIComponent(g.project_id || g.id) }, [icon(ICON.back), t('g.crumb')]),
           el('p', { className: 'eyebrow' }, [el('span', { className: 'eyebrow-sep', 'aria-hidden': 'true', text: '✦' }), el('span', { text: t('g.eyebrow') })]),
           el('h1', { id: 'g-title', text: loc(g, 'title') }),
           el('p', { className: 'lead', text: loc(g, 'subtitle') }),
@@ -602,11 +473,11 @@
           ])
         ]),
         el('div', { className: 'g-progress-card', id: 'progress-card' }, [
-          el('div', { className: 'g-ring' }, [ring, owl('owl-mini', 'ring-owl')]),
+          el('div', { className: 'g-ring' }, [ring, owl('owl-mark', 'ring-owl')]),
           el('p', { className: 'g-progress-text', id: 'progress-text', 'aria-live': 'polite' }),
           el('p', { className: 'g-progress-sub', id: 'progress-sub' }),
           resetBtn,
-          el('div', { className: 'g-confetti', id: 'confetti', 'aria-hidden': 'true' })
+          null
         ])
       ])
     ]);
@@ -659,7 +530,7 @@
         var side = sec.side ? (sec.side.kind === 'timeline' ? timeline(sec.side) : indexChart(sec.side)) : null;
         return el('div', { className: 'g-story-row' }, [
           el('article', { className: 'g-story' }, [
-            owl('owl-mini', 'g-story-owl'),
+            owl('owl-mark', 'g-story-owl'),
             el('div', null, [
               el('h2', { text: sec.title }),
               el('p', { className: 'g-story-lead', text: sec.lead }),
@@ -740,7 +611,7 @@
       var b = el('button', {
         type: 'button', className: 'g-jdot' + (isDone(x.id) ? ' done' : '') + (i === idx ? ' here' : ''),
         'aria-label': t('g.step', { n: x.num }) + ': ' + x.title, 'aria-current': i === idx ? 'step' : null, title: x.title
-      }, [i === idx ? owl('owl-mini', 'g-jowl') : null]);
+      }, []);
       b.addEventListener('click', function () { goToStep(x.id); });
       return el('li', null, [b]);
     }));
@@ -753,7 +624,7 @@
     var creates = st.creates || [];
     return el('div', { className: 'g-glance ' + st.layer }, [
       el('div', { className: 'g-glance-art', 'aria-hidden': 'true' }, [
-        el('span', { className: 'g-glance-orb' }, [layerIcon(st.layer)]), owl('owl-mini', 'g-glance-owl')
+        el('span', { className: 'g-glance-orb' }, [layerIcon(st.layer)])
       ]),
       el('div', { className: 'g-glance-text' }, [
         el('p', { className: 'g-glance-label' }, [icon(ICON.goal), t('g.goal')]),
@@ -838,7 +709,7 @@
     sec.appendChild(el('div', { className: 'g-step-body', id: bodyId }, [
       journey(st),
       glance(st),
-      st.tip ? el('aside', { className: 'g-tip' }, [owl('owl-mini'), el('p', null, [el('strong', { text: t('g.tip') + ' ' }), loc(st, 'tip')])]) : null,
+      st.tip ? el('aside', { className: 'g-tip' }, [owl('owl-mark'), el('p', null, [el('strong', { text: t('g.tip') + ' ' }), loc(st, 'tip')])]) : null,
       content,
       el('div', { className: 'g-step-foot' }, [st.num != null ? doneBtn : null, nav])
     ]));
@@ -864,7 +735,7 @@
     if (card) {
       card.classList.toggle('complete', complete);
       var use = card.querySelector('.ring-owl use');
-      if (use) use.setAttribute('href', complete ? '#owl-grad' : (d === 0 ? '#owl-sleepy' : '#owl-mini'));
+      
     }
     var tc = document.getElementById('toc-count'); if (tc) tc.textContent = d + '/' + n;
     var tb = document.getElementById('toc-bar'); if (tb) tb.style.width = (pct * 100) + '%';
@@ -874,19 +745,7 @@
     document.querySelectorAll('.g-jdot').forEach(function (b, i) {
       var steps = realSteps(); var x = steps[i % steps.length]; if (x) b.classList.toggle('done', isDone(x.id));
     });
-    if (complete && celebrate && !reduceMotion) confetti();
-  }
-  function confetti() {
-    var box = document.getElementById('confetti'); if (!box) return;
-    var colors = ['#f5b83d', '#b5a4ff', '#5fd6ad', '#ff8fa3', '#ffffff'];
-    for (var i = 0; i < 36; i++) {
-      var p = el('i');
-      p.style.left = Math.random() * 100 + '%';
-      p.style.background = colors[i % colors.length];
-      p.style.animationDelay = (Math.random() * .6) + 's';
-      box.appendChild(p);
-    }
-    setTimeout(function () { box.textContent = ''; }, 3400);
+    
   }
 
   var spy = null;
@@ -922,7 +781,7 @@
       steps.appendChild(card);
     });
     steps.appendChild(el('div', { className: 'g-step g-finish' }, [
-      owl('owl-grad'), el('h2', { text: t('g.finish') }), el('p', { className: 'muted', text: t('g.finishSub') }),
+      owl('owl-mark'), el('h2', { text: t('g.finish') }), el('p', { className: 'muted', text: t('g.finishSub') }),
       el('a', { className: 'btn btn-primary', href: 'index.html#projects' }, [t('g.toPortfolio')])
     ]));
     root.appendChild(el('section', { className: 'g-body' }, [
@@ -938,7 +797,7 @@
     root.textContent = '';
     root.appendChild(el('div', { className: 'container', style: 'padding-block: 4rem' }, [
       el('div', { className: 'notice' }, [
-        owl('owl-sleepy', 'notice-owl'),
+        owl('owl-mark', 'notice-owl'),
         el('h3', { text: t('g.notFound') }),
         el('p', { text: t('g.notFoundBody') }),
         el('a', { className: 'btn btn-primary', href: 'index.html#projects', text: t('g.toPortfolio') })
