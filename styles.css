@@ -310,3 +310,13 @@ nav.site-nav + .header-actions { margin-inline-start: 0; }
 .metric dd { margin: 0; }
 .ad-lane.control rect { stroke: var(--copper); stroke-dasharray: none; fill: var(--copper-soft); stroke-opacity: .6; }
 .ad-lane.control text { fill: var(--copper-text); }
+
+/* About: single editorial column */
+.about-single { max-width: 46rem; }
+.about-single h2 { font-size: var(--fs-xl); margin-block-end: var(--sp-5); }
+.about-single .about-text p { font-size: var(--fs-md); line-height: 1.7; max-width: none; }
+:root[lang="ar"] .about-single .about-text p { line-height: 1.95; }
+.about-quote { margin: var(--sp-6) 0 0; padding: var(--sp-2) 0 var(--sp-2) var(--sp-5); border-inline-start: 2px solid var(--copper); }
+:root[dir="rtl"] .about-quote { padding: var(--sp-2) var(--sp-5) var(--sp-2) 0; }
+.about-quote p { margin: 0; font-family: var(--font-serif); font-size: var(--fs-lg) !important; line-height: 1.5 !important; color: var(--ink); }
+.hero-statement { margin-block-end: var(--sp-6); }

@@ -1,11 +1,11 @@
 # alqahysa.github.io
 
-Personal portfolio of **Sarah A. AlQahtani**, Data Engineer | Financial Data & Cloud Architecture. Plain HTML, CSS and JavaScript, no build step, hosted on GitHub Pages. Design system: **Desert Rose · Architectural Intelligence** (see `DESIGN.md` and `styleguide.html`).
+Personal portfolio of **Sarah A. AlQahtani**, Data Engineer | Data Architecture & Cloud Platforms. Plain HTML, CSS and JavaScript, no build step, hosted on GitHub Pages. Design system: **Desert Rose · Architectural Intelligence** (see `DESIGN.md` and `styleguide.html`).
 
 Live site: https://alqahysa.github.io
 
 ```
-index.html       home: hero (owl emblem + reference architecture), highlights, projects, skills, about, contact
+index.html       home: hero (owl emblem + reference architecture), project highlights, projects, skills, about, contact
 case.html        case-study template, one page for every project: case.html?p=<id>
 case.js/.css     renders cases/<id>.json (or a shorter case study from projects.json)
 cases/           one long-form case study per project (optional)
@@ -19,7 +19,7 @@ app.js           home page: theme, English/Arabic, renders projects.json
 projects.json    ALL project card content lives here
 admin.html       optional form UI that edits projects.json through the GitHub API
 styleguide.html  logos, palette, type, components, diagram system (noindex)
-assets/          brand/ (owl SVGs), fonts/ (self-hosted, OFL), logos/, favicon.svg, og-image.png, cv.pdf
+assets/          brand/ (owl SVGs), fonts/ (self-hosted, OFL), logos/, favicon.svg, og-image.png
 .nojekyll        tells GitHub Pages to serve files as-is
 ```
 
@@ -254,7 +254,6 @@ The converter adds a clickable map of the steps automatically. Hand-drawn diagra
    *(No Git? On the empty repo page, click **uploading an existing file** and drag in every file plus the `assets` folder. The hidden `.nojekyll` file is optional.)*
 3. **Enable Pages.** In the repo go to **Settings → Pages**. Under *Build and deployment*, set **Source: Deploy from a branch** and **Branch: `main` / `(root)`**, then click **Save**.
 4. **Wait 1–2 minutes**, then open **https://alqahysa.github.io**. You can follow the deployment under the repo's **Actions** tab.
-5. **Add your CV:** upload it as `assets/cv.pdf`. The CV button stays hidden until that file exists.
 
 ### Preview locally
 

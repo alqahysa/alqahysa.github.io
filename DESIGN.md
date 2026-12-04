@@ -57,16 +57,16 @@ All fonts are self-hosted from Fontsource under the SIL Open Font License (`asse
 ## Layout and components
 
 - Editorial grid with a 72rem max width, generous spacing, radii of 4, 8 and 12px, and near-flat shadows.
-- **Hero:** two columns. On the left: name, role, statement, experience and calls to action. On the right: the owl wired into a five-stage reference architecture (Source Systems → Ingestion → Validation → Transformation → Serving). The owl connects to *Validation*, the brand's core value. In Arabic the labels align right while the flow stays top to bottom.
-- **Highlights strip:** five verified facts only.
+- **Hero:** two columns. On the left: name, role, statement and calls to action. On the right: the owl wired into a five-stage reference architecture (Source Systems → Ingestion → Validation → Transformation → Serving). The owl connects to *Validation*, the brand's core value. In Arabic the labels align right while the flow stays top to bottom.
+- **Highlights strip:** five project results, all verifiable in the case studies.
 - **Project card:**
   - The header carries category, type and fictional-data badges, the title and the objective.
   - Then come a compact architecture diagram, three challenges and outcome tiles.
   - Below those are the technologies.
   - The footer holds View Case Study, GitHub and Implementation guide.
   - Cards in a row share a height, and the footer always sits at the bottom.
-- **Skills by capability:** each item is tagged with its evidence (work, project, or study/cert). There are no skill bars or percentages. A tools table separates tools used at work from tools used in portfolio projects.
-- **About:** a career timeline from analyst work through the AlRashed AR warehouse and Deloitte Forensic to today, with education and certifications.
+- **Skills by capability:** short capability lists with no skill bars or percentages, plus a tools table of the stack used in the projects.
+- **About:** a single editorial column in your own words, ending in a pull quote. No employer names or timeline; the site lets the projects and their results speak.
 - **Micro-interactions:** border and colour transitions (180ms) and a one-time fade-in of cards and timeline items. All motion is off under `prefers-reduced-motion`.
 
 ## Diagram system
